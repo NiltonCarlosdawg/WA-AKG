@@ -16,6 +16,7 @@ import { bindAutoReply } from "./store/autoreply";
 import { bindPpGuard } from "./store/ppguard";
 import { antispam } from "./antispam";
 import { logger } from "@/lib/logger";
+import { onConnectionUpdate } from "@/lib/webhook";
 
 const MAX_RECONNECT_ATTEMPTS = 3;
 
@@ -91,6 +92,13 @@ export class WhatsAppInstance {
         });
     }
 
+    /** Emite ao dashboard (socket.io) e despacha o webhook `connection.update`
+     * para webhooks registados da sessão (contrato consumido pelo CRM). */
+    private notifyConnectionUpdate(payload: { status: string; qr: string | null; pairingCode?: string }) {
+        this.io?.to(this.sessionId).emit("connection.update", payload);
+        onConnectionUpdate(this.sessionId, payload.status, payload.qr ?? undefined);
+    }
+
     async handleConnectionUpdate(update: Partial<ConnectionState>) {
         const { connection, lastDisconnect, qr } = update;
 
@@ -102,7 +110,7 @@ export class WhatsAppInstance {
                 this.qr = qr;
                 this.status = "SCAN_QR";
 
-                this.io?.to(this.sessionId).emit("connection.update", { status: this.status, qr });
+                this.notifyConnectionUpdate({ status: this.status, qr });
 
                 await prisma.session.update({
                     where: { sessionId: this.sessionId },
@@ -119,7 +127,7 @@ export class WhatsAppInstance {
                     this.status = "LOGGED_OUT";
                     this.socket = null;
                     this.config = {};
-                    this.io?.to(this.sessionId).emit("connection.update", { status: "LOGGED_OUT", qr: null });
+                    this.notifyConnectionUpdate({ status: "LOGGED_OUT", qr: null });
 
                     logger.info("Instance", `Session ${this.sessionId} logged out. Deleting credentials...`);
                     try {
@@ -145,7 +153,7 @@ export class WhatsAppInstance {
                     this.status = "STOPPED";
                     this.socket = null;
                     this.reconnectCount = 0;
-                    this.io?.to(this.sessionId).emit("connection.update", { status: "STOPPED", qr: null });
+                    this.notifyConnectionUpdate({ status: "STOPPED", qr: null });
 
                     await prisma.session.update({
                         where: { sessionId: this.sessionId },
@@ -165,7 +173,7 @@ export class WhatsAppInstance {
 
                 if (remaining > 0) {
                     this.status = "DISCONNECTED";
-                    this.io?.to(this.sessionId).emit("connection.update", { status: "DISCONNECTED", qr: null });
+                    this.notifyConnectionUpdate({ status: "DISCONNECTED", qr: null });
                     await prisma.session.update({
                         where: { sessionId: this.sessionId },
                         data: { status: "DISCONNECTED", qr: null }
@@ -183,7 +191,7 @@ export class WhatsAppInstance {
                     this.socket = null;
                     this.reconnectCount = 0;
                     this.isStopped = true; // prevent further retries
-                    this.io?.to(this.sessionId).emit("connection.update", { status: "STOPPED", qr: null });
+                    this.notifyConnectionUpdate({ status: "STOPPED", qr: null });
 
                     await prisma.session.update({
                         where: { sessionId: this.sessionId },
@@ -206,7 +214,7 @@ export class WhatsAppInstance {
                 this.qr = null;
                 this.startTime = new Date();
 
-                this.io?.to(this.sessionId).emit("connection.update", { status: "CONNECTED", qr: null });
+                this.notifyConnectionUpdate({ status: "CONNECTED", qr: null });
 
                 try {
                     await syncGroups(this.socket as WASocket, this.sessionId);
@@ -248,7 +256,7 @@ export class WhatsAppInstance {
             this.pairingCode = code;
             this.status = "SCAN_QR";
 
-            this.io?.to(this.sessionId).emit("connection.update", {
+            this.notifyConnectionUpdate({
                 status: this.status,
                 qr: this.qr,
                 pairingCode: code
