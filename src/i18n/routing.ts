@@ -8,3 +8,6 @@ export const routing = defineRouting({
 });
 
 export type AppLocale = (typeof routing.locales)[number];
+
+// Partilhado por src/i18n/request.ts (server) e providers.tsx (client).
+export const timeZone = "Africa/Luanda";
