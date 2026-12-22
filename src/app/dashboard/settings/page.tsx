@@ -16,11 +16,11 @@ export default function SettingsPage() {
     const [systemConfig, setSystemConfig] = useState({
         appName: "SuperCRM",
         logoUrl: "",
-        timezone: "Asia/Jakarta",
+        timezone: "Africa/Luanda",
         enableRegistration: true
     });
     const [systemLoading, setSystemLoading] = useState(false);
-    const [timezones, setTimezones] = useState<string[]>(["UTC", "Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]);
+    const [timezones, setTimezones] = useState<string[]>(["UTC", "Africa/Luanda", "Asia/Makassar", "Asia/Jayapura"]);
 
     useEffect(() => {
         try {
@@ -48,7 +48,7 @@ export default function SettingsPage() {
                         logoUrl: data.logoUrl || "",
                         // @ts-ignore
                         faviconUrl: data.faviconUrl || "/favicon.ico",
-                        timezone: data.timezone || "Asia/Jakarta",
+                        timezone: data.timezone || "Africa/Luanda",
                         enableRegistration: data.enableRegistration !== undefined ? data.enableRegistration : true
                     });
                 }

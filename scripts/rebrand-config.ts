@@ -5,8 +5,8 @@ import { prisma } from "@/lib/prisma";
 async function main() {
   const config = await prisma.systemConfig.upsert({
     where: { id: "default" },
-    update: { appName: "SuperCRM" },
-    create: { id: "default", appName: "SuperCRM" },
+    update: { appName: "SuperCRM", timezone: "Africa/Luanda" },
+    create: { id: "default", appName: "SuperCRM", timezone: "Africa/Luanda" },
   });
   console.log(`rebrand-config: SystemConfig[${config.id}] appName="${config.appName}"`);
 }

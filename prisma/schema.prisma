@@ -294,7 +294,7 @@ model SystemConfig {
   appName            String   @default("SuperCRM")
   logoUrl            String?
   faviconUrl         String?
-  timezone           String   @default("Asia/Jakarta")
+  timezone           String   @default("Africa/Luanda")
   enableRegistration Boolean  @default(true)
   
   updatedAt          DateTime @updatedAt
