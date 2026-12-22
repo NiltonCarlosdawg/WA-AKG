@@ -291,7 +291,7 @@ model BotConfig {
 
 model SystemConfig {
   id                 String   @id @default("default") // Singleton ID
-  appName            String   @default("WA-AKG")
+  appName            String   @default("SuperCRM")
   logoUrl            String?
   faviconUrl         String?
   timezone           String   @default("Asia/Jakarta")

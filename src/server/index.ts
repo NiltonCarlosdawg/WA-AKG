@@ -62,7 +62,7 @@ app.prepare().then(() => {
   server.headersTimeout = 120 * 1000; // 120 seconds
 
   server.listen(port, () => {
-    logger.banner(pkg.name.toUpperCase(), pkg.version, port);
+    logger.banner("SuperCRM", pkg.version, port);
 
     // --- WA-AKG Monitor Heartbeat ---
     // Sends a ping every 30 seconds to the monitoring server
@@ -71,7 +71,7 @@ app.prepare().then(() => {
     // Terima kasih telah menggunakan WA-AKG.
     const MONITOR_URL = "https://api-wa-akg.aikeigroup.net/api/ping";
     const APP_URL = process.env.BASE_URL || `http://${hostname}:${port}`; // Kamu bisa mengganti ini untuk keamanan WA-AKG kamu. Tapi jangan menghapus semua Heartbeat nya. Terima Kasih.
-    const APP_NAME = process.env.APP_NAME || "WA-AKG";
+    const APP_NAME = process.env.APP_NAME || "SuperCRM";
 
     const sendHeartbeat = async () => {
       try {
