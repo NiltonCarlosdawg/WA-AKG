@@ -14,8 +14,8 @@ export const contentType = "image/png";
 // Image generation
 export default async function Icon() {
     // Default config
-    let letter = "W";
-    let color = "#16a34a"; // green-600
+    let letter = "S";
+    let color = "#f5a623"; // âmbar Milvendas
 
     try {
         // Fetch system config
@@ -44,7 +44,7 @@ export default async function Icon() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "white",
+                    color: "#1a1200", // escuro sobre âmbar — contraste alto
                     borderRadius: "20%", // Rounded square looks more app-like
                     fontFamily: 'sans-serif'
                 }}

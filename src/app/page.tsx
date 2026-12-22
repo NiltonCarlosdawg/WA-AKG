@@ -38,8 +38,8 @@ export default function Home() {
       <header className="fixed top-4 inset-x-4 md:inset-x-auto md:top-6 md:left-1/2 md:-translate-x-1/2 z-50 md:w-full md:max-w-5xl transition-all duration-300">
         <div className="glass rounded-full px-4 md:px-8 h-14 md:h-16 flex items-center justify-between mx-auto shadow-lg shadow-black/5 dark:shadow-black/20 border border-white/40 dark:border-white/10">
           <div className="flex items-center gap-3 font-bold text-xl">
-            <div className="relative flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-inner">
-              <Bot className="h-5 w-5 md:h-6 md:w-6" />
+            <div className="relative flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-inner">
+              <span className="text-lg md:text-xl font-extrabold tracking-tight">S</span>
               <div className="absolute inset-0 rounded-full bg-primary blur-md -z-10 opacity-50 animate-pulse-glow" />
             </div>
             <span className="text-foreground tracking-tight hidden sm:inline-block">SuperCRM</span>
