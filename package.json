@@ -11,6 +11,7 @@
     "db:push": "prisma db push && prisma generate",
     "db:studio": "prisma studio",
     "make-admin": "node scripts/setup-admin.js",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "postinstall": "patch-package"
   },
   "dependencies": {
@@ -42,6 +43,8 @@
     "moment-timezone": "^0.6.0",
     "next": "16.1.1",
     "next-auth": "^5.0.0-beta.30",
+    "next-intl": "^4.17.4",
+    "next-themes": "^0.4.6",
     "nextjs-toploader": "^3.9.17",
     "node-cron": "^4.2.1",
     "pino": "^10.1.0",
