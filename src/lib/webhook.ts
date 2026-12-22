@@ -381,7 +381,7 @@ export async function downloadAndSaveMedia(message: WAMessage, sessionId: string
         const messageType = Object.keys(messageContent)[0];
 
         if (!['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'stickerMessage'].includes(messageType)) {
-            logger.debug("Media", `Message type ${messageType} is not a downloadable media.`);
+            // No log here: every text message reaches this path and flooded the log during history sync
             return null;
         }
 
@@ -417,6 +417,12 @@ export async function downloadAndSaveMedia(message: WAMessage, sessionId: string
                 return null;
             }
         } else {
+            // No mediaKey (and not newsletter media) → undownloadable (view-once/expired/consumed)
+            if (!mediaObj.mediaKey) {
+                logger.debug("Media", `Skipping ${messageType}: no mediaKey present.`);
+                return null;
+            }
+
             // Regular encrypted media — use Baileys downloadMediaMessage
             try {
                 buffer = await downloadMediaMessage(
@@ -424,8 +430,14 @@ export async function downloadAndSaveMedia(message: WAMessage, sessionId: string
                     "buffer",
                     {}
                 ) as Buffer;
-            } catch (e) {
-                logger.error("Media", "Failed to download encrypted media:", e);
+            } catch (e: any) {
+                const status = e?.output?.statusCode;
+                if (status === 404 || status === 410) {
+                    // Signature is valid but WhatsApp already purged the file from its CDN — unrecoverable
+                    logger.warn("Media", `Media removed from WhatsApp CDN (HTTP ${status}) — permanently unavailable.`);
+                } else {
+                    logger.error("Media", "Failed to download encrypted media:", e);
+                }
                 return null;
             }
         }
