@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { getChatMessages, sendChatMessage, sendMediaMessage } from "@/app/dashboard/chat/actions";
 import { useSocket } from "./socket-context";
+import { useTranslations } from "next-intl";
 
 interface Message {
     id: string;
@@ -88,7 +89,10 @@ function LazyVideo({ src }: { src: string }) {
 }
 
 function useDateLabel() {
+    const t = useTranslations("chat.window");
     const cache = useRef(new Map<string, string>());
+    // Labels cached per timestamp — clear on locale switch so they re-render
+    useEffect(() => { cache.current.clear(); }, [t]);
     return (timestamp: string): string => {
         const cached = cache.current.get(timestamp);
         if (cached) return cached;
@@ -96,16 +100,16 @@ function useDateLabel() {
         const now = new Date();
         const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
         let label: string;
-        if (diffDays === 0) label = "Today";
-        else if (diffDays === 1) label = "Yesterday";
+        if (diffDays === 0) label = t("today");
+        else if (diffDays === 1) label = t("yesterday");
         else label = date.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' });
         cache.current.set(timestamp, label);
         return label;
     };
 }
 
-function handleDownload(url: string, fileName: string) {
-    toast.info("Downloading...");
+function handleDownload(url: string, fileName: string, downloading: string, failed: string) {
+    toast.info(downloading);
     fetch(url).then(res => { if (!res.ok) throw new Error(); return res.blob(); }).then(blob => {
         const dlUrl = window.URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -113,7 +117,7 @@ function handleDownload(url: string, fileName: string) {
         document.body.appendChild(link);
         link.click(); link.remove();
         window.URL.revokeObjectURL(dlUrl);
-    }).catch(() => toast.error("Download failed!"));
+    }).catch(() => toast.error(failed));
 }
 
 // ─── Context Menu ──────────────────
@@ -124,6 +128,7 @@ interface ContextMenuState {
 }
 function ContextMenu({ state, onClose, onReply, onDelete }: { state: ContextMenuState; onClose: () => void; onReply: (msg: Message) => void; onDelete: (msg: Message) => void }) {
     const ref = useRef<HTMLDivElement>(null);
+    const t = useTranslations("chat.window");
     useEffect(() => {
         const handler = (e: MouseEvent) => {
             if (ref.current && !ref.current.contains(e.target as Node)) onClose();
@@ -133,10 +138,10 @@ function ContextMenu({ state, onClose, onReply, onDelete }: { state: ContextMenu
     }, [onClose]);
 
     const items = [
-        { label: "Reply", icon: CornerUpLeft, action: () => { onReply(state.msg); onClose(); } },
-        { label: "Copy", icon: Copy, action: () => { navigator.clipboard.writeText(state.msg.content || "").then(() => toast.success("Copied!")).catch(() => {}); onClose(); } },
-        { label: "Delete", icon: Trash2, action: () => { onDelete(state.msg); onClose(); }, dangerous: true },
-        { label: "Info", icon: Info, action: () => { toast.info(`ID: ${state.msg.keyId}\nStatus: ${state.msg.status}\nTime: ${new Date(state.msg.timestamp).toLocaleString()}`); onClose(); } },
+        { label: t("reply"), icon: CornerUpLeft, action: () => { onReply(state.msg); onClose(); } },
+        { label: t("copy"), icon: Copy, action: () => { navigator.clipboard.writeText(state.msg.content || "").then(() => toast.success(t("copied"))).catch(() => {}); onClose(); } },
+        { label: t("delete"), icon: Trash2, action: () => { onDelete(state.msg); onClose(); }, dangerous: true },
+        { label: t("info"), icon: Info, action: () => { toast.info(t("infoToast", { id: state.msg.keyId, status: state.msg.status, time: new Date(state.msg.timestamp).toLocaleString() })); onClose(); } },
     ];
 
     // Adjust position to not overflow viewport
@@ -186,6 +191,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
     const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
 
     const { getSocket, joinSession } = useSocket();
+    const t = useTranslations("chat.window");
     const getDateLabel = useDateLabel();
 
     const scrollToBottom = useCallback((smooth = true) => {
@@ -261,7 +267,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             setInput("");
             setReplyingTo(null);
             setTimeout(() => fetchMessages(), 800);
-        } catch (e: any) { toast.error(e.message || "Failed to send"); }
+        } catch (e: any) { toast.error(e.message || t("failedToSend")); }
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -286,14 +292,14 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             }
             // ? : show shortcuts
             if (e.key === "?" && !e.ctrlKey && !e.metaKey && !e.shiftKey && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
-                toast.success("Shortcuts", {
-                    description: "Enter: Send\nShift+Enter: New line\nEsc: Cancel reply\n?: Show this help"
+                toast.success(t("shortcuts"), {
+                    description: t("shortcutsHelp")
                 });
             }
         };
         window.addEventListener("keydown", handler);
         return () => window.removeEventListener("keydown", handler);
-    }, [replyingTo]);
+    }, [replyingTo, t]);
 
     const processFileUpload = async (file: File, explicitType?: string) => {
         const formData = new FormData();
@@ -309,11 +315,11 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
         formData.append("sessionId", sessionId);
         formData.append("jid", jid);
         try {
-            toast.info(`Sending ${file.name}...`);
+            toast.info(t("sending", { name: file.name }));
             await sendMediaMessage(formData);
-            toast.success("Sent!");
+            toast.success(t("sent"));
             setTimeout(() => fetchMessages(), 800);
-        } catch (error: any) { toast.error(error.message || "Failed to send media"); }
+        } catch (error: any) { toast.error(error.message || t("failedMedia")); }
     };
 
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -368,7 +374,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             {isDragging && (
                 <div className="absolute inset-0 z-50 bg-background/80 backdrop-blur-sm border-2 border-dashed border-primary flex items-center justify-center flex-col gap-3 rounded-lg m-2">
                     <Paperclip className="h-8 w-8 text-primary" />
-                    <p className="text-lg font-semibold text-primary">Drop files here</p>
+                    <p className="text-lg font-semibold text-primary">{t("dropFiles")}</p>
                 </div>
             )}
 
@@ -376,23 +382,23 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             <AlertDialog open={!!deleteConfirmMsg} onOpenChange={(open) => { if (!open) setDeleteConfirmMsg(null); }}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Delete message?</AlertDialogTitle>
+                        <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This will delete the message for everyone. This action cannot be undone.
+                            {t("deleteDesc")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                         <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                             onClick={() => {
                                 const msg = deleteConfirmMsg;
                                 if (!msg) return;
                                 fetch(`/api/messages/${sessionId}/${jid}/${msg.keyId}`, { method: "DELETE" })
-                                    .then(() => { setMessages(p => p.filter(m => m.keyId !== msg.keyId)); toast.success("Deleted"); })
-                                    .catch(() => toast.error("Delete failed"));
+                                    .then(() => { setMessages(p => p.filter(m => m.keyId !== msg.keyId)); toast.success(t("deleted")); })
+                                    .catch(() => toast.error(t("deleteFailed")));
                                 setDeleteConfirmMsg(null);
                             }}
-                        >Delete</AlertDialogAction>
+                        >{t("delete")}</AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
@@ -401,14 +407,14 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             {loadingMore && (
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 z-40 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border text-xs flex items-center gap-2">
                     <div className="h-3 w-3 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-                    Loading older...
+                    {t("loadingOlder")}
                 </div>
             )}
 
             {/* Header */}
             <div className="shrink-0 px-3 py-2.5 border-b bg-background/80 backdrop-blur-sm flex items-center gap-3 z-10">
                 {onBack && (
-                    <Button variant="ghost" size="icon" className="h-8 w-8 md:hidden shrink-0 text-muted-foreground hover:text-foreground" onClick={onBack}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 md:hidden shrink-0 text-muted-foreground hover:text-foreground" onClick={onBack} aria-label={t("back")}>
                         <ArrowLeft className="h-4 w-4" />
                     </Button>
                 )}
@@ -435,11 +441,11 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                     )}
                     {!hasMore && messages.length > 0 && (
                         <div className="text-center py-4">
-                            <span className="text-[10px] font-medium text-muted-foreground bg-background/80 px-3 py-1 rounded-full border border-border/30">Beginning of conversation</span>
+                            <span className="text-[10px] font-medium text-muted-foreground bg-background/80 px-3 py-1 rounded-full border border-border/30">{t("beginning")}</span>
                         </div>
                     )}
                     {messages.length === 0 && !loading && (
-                        <div className="flex-1 flex items-center justify-center py-16"><p className="text-sm text-muted-foreground">No messages yet</p></div>
+                        <div className="flex-1 flex items-center justify-center py-16"><p className="text-sm text-muted-foreground">{t("noMessages")}</p></div>
                     )}
                     {messages.map((msg, idx) => {
                         const showDate = idx === 0 || getDateLabel(msg.timestamp) !== getDateLabel(messages[idx - 1].timestamp);
@@ -457,7 +463,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                     {msg.fromMe && (
                                         <button onClick={() => { setReplyingTo(msg); scrollToBottom(true); }}
                                             className="self-center p-1.5 text-muted-foreground/40 hover:text-amber-500 hover:bg-amber-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100 cursor-pointer shrink-0 order-first"
-                                            title="Reply">
+                                            title={t("reply")}>
                                             <CornerUpLeft className="h-3.5 w-3.5" />
                                         </button>
                                     )}
@@ -486,24 +492,25 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                                             target.classList.remove("bg-primary/10");
                                                         }, 1500);
                                                     } else {
-                                                        toast.info("Original message not loaded in view");
+                                                        toast.info(t("quoteNotLoaded"));
                                                     }
                                                 }}
                                             >
                                                 <span className="font-semibold block text-[10px]">
-                                                    {msg.quoted.fromMe ? "You" : (msg.quoted.pushName || msg.quoted.senderJid?.split('@')[0] || "Contact")}
+                                                    {msg.quoted.fromMe ? t("you") : (msg.quoted.pushName || msg.quoted.senderJid?.split('@')[0] || t("contact"))}
                                                 </span>
                                                 <span className="line-clamp-2 block break-all text-xs">
-                                                    {msg.quoted.content || "Media"}
+                                                    {msg.quoted.content || t("media")}
                                                 </span>
                                             </div>
                                         )}
                                         {/* IMAGE */}
                                         {msg.type === 'IMAGE' && msg.mediaUrl && (
                                             <div className="relative group/media">
-                                                <LazyMedia src={msg.mediaUrl} alt="Image" />
+                                                <LazyMedia src={msg.mediaUrl} alt={t("image")} />
                                                 <Button size="icon" variant="secondary" className="absolute top-2 right-2 h-8 w-8 rounded-full opacity-0 group-hover/media:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm"
-                                                    onClick={() => handleDownload(msg.mediaUrl!, `IMAGE-${msg.keyId}.jpg`)}><Download className="h-4 w-4" /></Button>
+                                                    aria-label={t("download")}
+                                                    onClick={() => handleDownload(msg.mediaUrl!, `IMAGE-${msg.keyId}.jpg`, t("downloading"), t("downloadFailed"))}><Download className="h-4 w-4" /></Button>
                                             </div>
                                         )}
                                         {/* VIDEO */}
@@ -511,22 +518,24 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                             <div className="relative group/media">
                                                 <LazyVideo src={msg.mediaUrl} />
                                                 <Button size="icon" variant="secondary" className="absolute top-2 right-2 h-8 w-8 rounded-full opacity-0 group-hover/media:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm z-10"
-                                                    onClick={() => handleDownload(msg.mediaUrl!, `VIDEO-${msg.keyId}.mp4`)}><Download className="h-4 w-4" /></Button>
+                                                    aria-label={t("download")}
+                                                    onClick={() => handleDownload(msg.mediaUrl!, `VIDEO-${msg.keyId}.mp4`, t("downloading"), t("downloadFailed"))}><Download className="h-4 w-4" /></Button>
                                             </div>
                                         )}
                                         {/* AUDIO */}
                                         {msg.type === 'AUDIO' && msg.mediaUrl && (
                                             <div className="flex items-center gap-2 mb-1.5">
                                                 <audio src={msg.mediaUrl} controls className="h-8 max-w-[200px]" preload="none" />
-                                                <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full" onClick={() => handleDownload(msg.mediaUrl!, `AUDIO-${msg.keyId}.mp3`)}><Download className="h-3.5 w-3.5" /></Button>
+                                                <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full" aria-label={t("download")} onClick={() => handleDownload(msg.mediaUrl!, `AUDIO-${msg.keyId}.mp3`, t("downloading"), t("downloadFailed"))}><Download className="h-3.5 w-3.5" /></Button>
                                             </div>
                                         )}
                                         {/* STICKER */}
                                         {msg.type === 'STICKER' && msg.mediaUrl && (
                                             <div className="relative group/media mb-1">
-                                                <img src={msg.mediaUrl} alt="Sticker" className="max-h-32 object-contain rounded-lg" loading="lazy" />
+                                                <img src={msg.mediaUrl} alt={t("sticker")} className="max-h-32 object-contain rounded-lg" loading="lazy" />
                                                 <Button size="icon" variant="secondary" className="absolute -top-1 -right-1 h-6 w-6 rounded-full opacity-0 group-hover/media:opacity-100 transition-opacity bg-background/80 backdrop-blur-sm"
-                                                    onClick={() => handleDownload(msg.mediaUrl!, `STICKER-${msg.keyId}.webp`)}><Download className="h-3 w-3" /></Button>
+                                                    aria-label={t("download")}
+                                                    onClick={() => handleDownload(msg.mediaUrl!, `STICKER-${msg.keyId}.webp`, t("downloading"), t("downloadFailed"))}><Download className="h-3 w-3" /></Button>
                                             </div>
                                         )}
                                         {/* DOCUMENT */}
@@ -534,9 +543,9 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                             <div className={cn("flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg mb-1", msg.fromMe ? "bg-white/15" : "bg-muted/50")}>
                                                 <div className="flex items-center gap-2 truncate min-w-0">
                                                     <FileText className="h-3.5 w-3.5 shrink-0" />
-                                                    <span className="text-xs font-medium truncate">{msg.type} Message</span>
+                                                    <span className="text-xs font-medium truncate">{t("typeMessage", { type: msg.type })}</span>
                                                 </div>
-                                                {msg.mediaUrl && <Button size="icon" variant="ghost" className="h-7 w-7 rounded-full shrink-0" onClick={() => handleDownload(msg.mediaUrl!, `${msg.type}-${msg.keyId}`)}><Download className="h-3.5 w-3.5" /></Button>}
+                                                {msg.mediaUrl && <Button size="icon" variant="ghost" className="h-7 w-7 rounded-full shrink-0" aria-label={t("download")} onClick={() => handleDownload(msg.mediaUrl!, `${msg.type}-${msg.keyId}`, t("downloading"), t("downloadFailed"))}><Download className="h-3.5 w-3.5" /></Button>}
                                             </div>
                                         )}
                                         {/* Text */}
@@ -551,7 +560,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                     {!msg.fromMe && (
                                         <button onClick={() => { setReplyingTo(msg); scrollToBottom(true); }}
                                             className="self-center p-1.5 text-muted-foreground/40 hover:text-amber-500 hover:bg-amber-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100 cursor-pointer shrink-0"
-                                            title="Reply">
+                                            title={t("reply")}>
                                             <CornerUpLeft className="h-3.5 w-3.5" />
                                         </button>
                                     )}
@@ -567,7 +576,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
             {newMsgBadge && (
                 <button onClick={() => { scrollToBottom(true); setNewMsgBadge(false); }}
                     className="absolute bottom-[90px] right-6 z-20 flex items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all animate-bounce">
-                    <ArrowDown className="h-4 w-4" /> New messages
+                    <ArrowDown className="h-4 w-4" /> {t("newMessages")}
                 </button>
             )}
 
@@ -577,14 +586,14 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                     <input type="file" ref={fileInputRef} className="hidden" onChange={handleFileUpload} />
                     <Popover>
                         <PopoverTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full shrink-0 text-muted-foreground hover:text-foreground"><Paperclip className="h-4.5 w-4.5" /></Button>
+                            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full shrink-0 text-muted-foreground hover:text-foreground" aria-label={t("attach")}><Paperclip className="h-4.5 w-4.5" /></Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-44 p-1.5" side="top" align="start">
                             <div className="flex flex-col gap-0.5">
-                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('image')}><ImageIcon className="h-3.5 w-3.5 text-blue-500" /> Image</Button>
-                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('video')}><Video className="h-3.5 w-3.5 text-purple-500" /> Video</Button>
-                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('audio')}><Music className="h-3.5 w-3.5 text-orange-500" /> Audio</Button>
-                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('document')}><FileText className="h-3.5 w-3.5 text-emerald-500" /> Document</Button>
+                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('image')}><ImageIcon className="h-3.5 w-3.5 text-blue-500" /> {t("image")}</Button>
+                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('video')}><Video className="h-3.5 w-3.5 text-purple-500" /> {t("video")}</Button>
+                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('audio')}><Music className="h-3.5 w-3.5 text-orange-500" /> {t("audio")}</Button>
+                                <Button variant="ghost" size="sm" className="justify-start gap-2 h-8 text-xs" onClick={() => triggerUpload('document')}><FileText className="h-3.5 w-3.5 text-emerald-500" /> {t("document")}</Button>
                             </div>
                         </PopoverContent>
                     </Popover>
