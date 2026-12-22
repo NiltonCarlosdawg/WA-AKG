@@ -49,6 +49,69 @@
       "copyright": "© {year} SuperCRM. Released under MIT."
     }
   },
+  "nav": {
+    "collapse": "Collapse",
+    "groups": {
+      "main": "Main",
+      "messaging": "Messaging",
+      "contacts": "Contacts",
+      "automation": "Automation",
+      "developer": "Developer",
+      "administration": "Administration"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "sessions": "Sessions / QR",
+      "chat": "Chat",
+      "broadcast": "Broadcast",
+      "sticker": "Sticker Maker",
+      "contacts": "Contacts",
+      "groups": "Groups",
+      "labels": "Labels",
+      "botSettings": "Bot Settings",
+      "autoReply": "Auto Reply",
+      "botProfile": "Bot Profile",
+      "scheduler": "Scheduler",
+      "webhooks": "Webhooks & API",
+      "apiDocs": "API Docs",
+      "swagger": "Swagger UI",
+      "media": "Media Manager",
+      "sessionAccess": "Session Access",
+      "users": "Users",
+      "settings": "Settings",
+      "systemMonitor": "System Monitor",
+      "notifications": "Notifications"
+    }
+  },
+  "dashboard": {
+    "tagline": "WhatsApp Gateway",
+    "signOut": "Sign Out",
+    "user": "User",
+    "menu": "Open menu",
+    "notifications": {
+      "title": "Notifications",
+      "unread": "You have {count, plural, =1 {unread update} other {unread updates}}.",
+      "none": "No new notifications.",
+      "seeAll": "See all",
+      "markAllRead": "Mark all read",
+      "empty": "No new notifications",
+      "emptyHint": "We'll notify you when something important arrives.",
+      "view": "View",
+      "deleted": "Notification deleted",
+      "deleteFailed": "Failed to delete notification"
+    },
+    "session": {
+      "label": "Session:",
+      "loading": "Loading...",
+      "select": "Select Session",
+      "empty": "No connected sessions found.",
+      "refresh": "Refresh Sessions"
+    },
+    "search": {
+      "placeholder": "Search...",
+      "sortBy": "Sort by"
+    }
+  },
   "auth": {
     "login": {
       "welcome": "Welcome Back",

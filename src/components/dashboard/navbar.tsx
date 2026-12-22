@@ -12,6 +12,7 @@ import { formatDistanceToNow } from "date-fns";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { io, Socket } from "socket.io-client";
+import { useTranslations } from "next-intl";
 
 interface NavbarProps {
     appName?: string;
@@ -34,6 +35,7 @@ export function Navbar({ appName }: NavbarProps) {
     const [unreadCount, setUnreadCount] = useState(0);
     const [isOpen, setIsOpen] = useState(false);
     const [socket, setSocket] = useState<Socket | null>(null);
+    const t = useTranslations("dashboard.notifications");
 
     const fetchNotifications = async () => {
         try {
@@ -76,7 +78,7 @@ export function Navbar({ appName }: NavbarProps) {
                 toast.info(notification.title, {
                     description: notification.message,
                     action: notification.href ? {
-                        label: "View",
+                        label: t("view"),
                         onClick: () => router.push(notification.href!)
                     } : undefined,
                 });
@@ -123,11 +125,11 @@ export function Navbar({ appName }: NavbarProps) {
                     const notification = notifications.find(n => n.id === id);
                     return notification && !notification.read ? Math.max(0, prev - 1) : prev;
                 });
-                toast.success("Notification deleted");
+                toast.success(t("deleted"));
             }
         } catch (e) {
             console.error("Failed to delete notification");
-            toast.error("Failed to delete notification");
+            toast.error(t("deleteFailed"));
         }
     };
 
@@ -150,7 +152,7 @@ export function Navbar({ appName }: NavbarProps) {
 
                 <Popover open={isOpen} onOpenChange={setIsOpen}>
                     <PopoverTrigger asChild>
-                        <Button variant="ghost" size="icon" className="relative hover:bg-muted/50 rounded-full h-10 w-10">
+                        <Button variant="ghost" size="icon" className="relative hover:bg-muted/50 rounded-full h-10 w-10" aria-label={t("title")}>
                             <Bell className={`h-5 w-5 transition-colors ${unreadCount > 0 ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} />
                             {unreadCount > 0 && (
                                 <span className="absolute top-1.5 right-2.5 h-2.5 w-2.5 bg-red-500 rounded-full animate-pulse border-2 border-background" />
@@ -160,18 +162,18 @@ export function Navbar({ appName }: NavbarProps) {
                     <PopoverContent className="w-80 p-0 rounded-2xl border border-border/50 shadow-2xl glass-panel" align="end">
                         <div className="p-4 border-b border-border/50 flex justify-between items-center bg-background/50">
                             <div>
-                                <h4 className="font-semibold leading-none text-foreground">Notifications</h4>
+                                <h4 className="font-semibold leading-none text-foreground">{t("title")}</h4>
                                 <p className="text-xs text-muted-foreground mt-1">
-                                    {unreadCount > 0 ? `You have ${unreadCount} unread updates.` : "No new notifications."}
+                                    {unreadCount > 0 ? t("unread", { count: unreadCount }) : t("none")}
                                 </p>
                             </div>
                             <div className="flex items-center gap-1">
                                 <Button variant="ghost" size="sm" className="h-auto py-1 px-2 text-xs" onClick={() => { router.push("/dashboard/inbox"); setIsOpen(false); }}>
-                                    See all
+                                    {t("seeAll")}
                                 </Button>
                                 {unreadCount > 0 && (
                                     <Button variant="ghost" size="sm" onClick={() => markAsRead()} className="h-auto py-1 px-2 text-xs">
-                                        Mark all read
+                                        {t("markAllRead")}
                                     </Button>
                                 )}
                             </div>
@@ -182,8 +184,8 @@ export function Navbar({ appName }: NavbarProps) {
                                     <div className="bg-slate-100 p-3 rounded-full mb-3">
                                         <Inbox className="h-6 w-6 text-slate-400" />
                                     </div>
-                                    <p className="text-sm font-medium">No new notifications</p>
-                                    <p className="text-xs text-muted-foreground max-w-[180px]">We'll notify you when something important arrives.</p>
+                                    <p className="text-sm font-medium">{t("empty")}</p>
+                                    <p className="text-xs text-muted-foreground max-w-[180px]">{t("emptyHint")}</p>
                                 </div>
                             ) : (
                                 <div className="divide-y">

@@ -30,6 +30,7 @@ import {
     UserPlus
 } from "lucide-react";
 import { useSidebar } from "./sidebar-context";
+import { useTranslations } from "next-intl";
 import {
     Tooltip,
     TooltipContent,
@@ -38,13 +39,13 @@ import {
 } from "@/components/ui/tooltip";
 
 interface NavGroup {
-    label: string;
+    key: string;
     items: NavItem[];
 }
 
 interface NavItem {
     href: string;
-    label: string;
+    labelKey: string;
     icon: React.ElementType;
     external?: boolean;
     superadminOnly?: boolean;
@@ -53,54 +54,54 @@ interface NavItem {
 
 const navGroups: NavGroup[] = [
     {
-        label: "Main",
+        key: "main",
         items: [
-            { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-            { href: "/dashboard/sessions", label: "Sessions / QR", icon: QrCode },
+            { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
+            { href: "/dashboard/sessions", labelKey: "sessions", icon: QrCode },
         ],
     },
     {
-        label: "Messaging",
+        key: "messaging",
         items: [
-            { href: "/dashboard/chat", label: "Chat", icon: MessageSquare },
-            { href: "/dashboard/broadcast", label: "Broadcast", icon: Megaphone },
-            { href: "/dashboard/sticker", label: "Sticker Maker", icon: ImageIcon },
+            { href: "/dashboard/chat", labelKey: "chat", icon: MessageSquare },
+            { href: "/dashboard/broadcast", labelKey: "broadcast", icon: Megaphone },
+            { href: "/dashboard/sticker", labelKey: "sticker", icon: ImageIcon },
         ],
     },
     {
-        label: "Contacts",
+        key: "contacts",
         items: [
-            { href: "/dashboard/contacts", label: "Contacts", icon: UserCheck },
-            { href: "/dashboard/groups", label: "Groups", icon: Users },
-            { href: "/dashboard/labels", label: "Labels", icon: Tag },
+            { href: "/dashboard/contacts", labelKey: "contacts", icon: UserCheck },
+            { href: "/dashboard/groups", labelKey: "groups", icon: Users },
+            { href: "/dashboard/labels", labelKey: "labels", icon: Tag },
         ],
     },
     {
-        label: "Automation",
+        key: "automation",
         items: [
-            { href: "/dashboard/bot-settings", label: "Bot Settings", icon: Bot },
-            { href: "/dashboard/autoreply", label: "Auto Reply", icon: MessageCircleReply },
-            { href: "/dashboard/profile", label: "Bot Profile", icon: UserCircle },
-            { href: "/dashboard/scheduler", label: "Scheduler", icon: CalendarClock },
-            { href: "/dashboard/webhooks", label: "Webhooks & API", icon: Webhook },
+            { href: "/dashboard/bot-settings", labelKey: "botSettings", icon: Bot },
+            { href: "/dashboard/autoreply", labelKey: "autoReply", icon: MessageCircleReply },
+            { href: "/dashboard/profile", labelKey: "botProfile", icon: UserCircle },
+            { href: "/dashboard/scheduler", labelKey: "scheduler", icon: CalendarClock },
+            { href: "/dashboard/webhooks", labelKey: "webhooks", icon: Webhook },
         ],
     },
     {
-        label: "Developer",
+        key: "developer",
         items: [
-            { href: "/docs", label: "API Docs", icon: FileText },
-            { href: "/swagger", label: "Swagger UI", icon: Code, external: true },
+            { href: "/docs", labelKey: "apiDocs", icon: FileText },
+            { href: "/swagger", labelKey: "swagger", icon: Code, external: true },
         ],
     },
     {
-        label: "Administration",
+        key: "administration",
         items: [
-            { href: "/dashboard/media", label: "Media Manager", icon: HardDrive },
-            { href: "/dashboard/sessions/access", label: "Session Access", icon: UserPlus },
-            { href: "/dashboard/users", label: "Users", icon: Users, superadminOnly: true },
-            { href: "/dashboard/settings", label: "Settings", icon: Settings },
-            { href: "/dashboard/system-monitor", label: "System Monitor", icon: Activity, superadminOnly: true },
-            { href: "/dashboard/notifications", label: "Notifications", icon: Bell, superadminOnly: true },
+            { href: "/dashboard/media", labelKey: "media", icon: HardDrive },
+            { href: "/dashboard/sessions/access", labelKey: "sessionAccess", icon: UserPlus },
+            { href: "/dashboard/users", labelKey: "users", icon: Users, superadminOnly: true },
+            { href: "/dashboard/settings", labelKey: "settings", icon: Settings },
+            { href: "/dashboard/system-monitor", labelKey: "systemMonitor", icon: Activity, superadminOnly: true },
+            { href: "/dashboard/notifications", labelKey: "notifications", icon: Bell, superadminOnly: true },
         ],
     },
 ];
@@ -109,6 +110,7 @@ export function SidebarNav() {
     const pathname = usePathname();
     const { data: session } = useSession();
     const { isCollapsed, toggleCollapse } = useSidebar();
+    const t = useTranslations("nav");
     // @ts-ignore
     const userRole = session?.user?.role;
 
@@ -135,12 +137,12 @@ export function SidebarNav() {
                     });
                     if (visibleItems.length === 0) return null;
 
-                    const isGroupCollapsed = collapsedGroups[group.label] ?? false;
+                    const isGroupCollapsed = collapsedGroups[group.key] ?? false;
 
                     // "Main" group doesn't show a collapsible header
-                    if (group.label === "Main") {
+                    if (group.key === "main") {
                         return (
-                            <div key={group.label} className="mb-1">
+                            <div key={group.key} className="mb-1">
                                 {visibleItems.map((item) => (
                                     <NavLink
                                         key={item.href}
@@ -154,14 +156,14 @@ export function SidebarNav() {
                     }
 
                     return (
-                        <div key={group.label} className="mb-1">
+                        <div key={group.key} className="mb-1">
                             {/* Group header — hidden when sidebar collapsed */}
                             {!isCollapsed && (
                                 <button
-                                    onClick={() => toggleGroup(group.label)}
+                                    onClick={() => toggleGroup(group.key)}
                                     className="flex items-center justify-between w-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 hover:text-foreground/80 transition-colors group"
                                 >
-                                    {group.label}
+                                    {t(`groups.${group.key}`)}
                                     <ChevronDown
                                         size={12}
                                         className={`transition-transform duration-200 ${isGroupCollapsed ? "-rotate-90" : ""}`}
@@ -202,7 +204,7 @@ export function SidebarNav() {
                     ) : (
                         <>
                             <PanelLeftClose size={16} />
-                            <span>Collapse</span>
+                            <span>{t("collapse")}</span>
                         </>
                     )}
                 </button>
@@ -213,6 +215,8 @@ export function SidebarNav() {
 
 function NavLink({ item, active, isCollapsed }: { item: NavItem; active: boolean; isCollapsed: boolean }) {
     const Icon = item.icon;
+    const t = useTranslations("nav");
+    const label = t(`items.${item.labelKey}`);
 
     const linkContent = (
         <Link
@@ -235,7 +239,7 @@ function NavLink({ item, active, isCollapsed }: { item: NavItem; active: boolean
                 size={isCollapsed ? 20 : 17}
                 className={`flex-shrink-0 transition-colors duration-200 ${active ? "text-primary" : "text-muted-foreground/70 group-hover:text-foreground"}`}
             />
-            {!isCollapsed && <span className="truncate">{item.label}</span>}
+            {!isCollapsed && <span className="truncate">{label}</span>}
         </Link>
     );
 
@@ -246,7 +250,7 @@ function NavLink({ item, active, isCollapsed }: { item: NavItem; active: boolean
                     {linkContent}
                 </TooltipTrigger>
                 <TooltipContent side="right" sideOffset={8}>
-                    <p className="text-xs font-medium">{item.label}</p>
+                    <p className="text-xs font-medium">{label}</p>
                 </TooltipContent>
             </Tooltip>
         );

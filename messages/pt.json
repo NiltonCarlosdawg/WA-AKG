@@ -49,6 +49,69 @@
       "copyright": "© {year} SuperCRM. Publicado sob MIT."
     }
   },
+  "nav": {
+    "collapse": "Recolher",
+    "groups": {
+      "main": "Principal",
+      "messaging": "Mensagens",
+      "contacts": "Contactos",
+      "automation": "Automação",
+      "developer": "Programador",
+      "administration": "Administração"
+    },
+    "items": {
+      "dashboard": "Painel",
+      "sessions": "Sessões / QR",
+      "chat": "Chat",
+      "broadcast": "Difusão",
+      "sticker": "Criador de Stickers",
+      "contacts": "Contactos",
+      "groups": "Grupos",
+      "labels": "Etiquetas",
+      "botSettings": "Definições do Bot",
+      "autoReply": "Resposta Automática",
+      "botProfile": "Perfil do Bot",
+      "scheduler": "Agendador",
+      "webhooks": "Webhooks & API",
+      "apiDocs": "Documentação API",
+      "swagger": "Swagger UI",
+      "media": "Gestor de Media",
+      "sessionAccess": "Acesso a Sessões",
+      "users": "Utilizadores",
+      "settings": "Definições",
+      "systemMonitor": "Monitor de Sistema",
+      "notifications": "Notificações"
+    }
+  },
+  "dashboard": {
+    "tagline": "Gateway WhatsApp",
+    "signOut": "Terminar Sessão",
+    "user": "Utilizador",
+    "menu": "Abrir menu",
+    "notifications": {
+      "title": "Notificações",
+      "unread": "Tem {count, plural, =1 {actualização} other {actualizações}} por ler.",
+      "none": "Sem notificações novas.",
+      "seeAll": "Ver todas",
+      "markAllRead": "Marcar todas como lidas",
+      "empty": "Sem notificações novas",
+      "emptyHint": "Avisaremos quando chegar algo importante.",
+      "view": "Ver",
+      "deleted": "Notificação eliminada",
+      "deleteFailed": "Falha ao eliminar notificação"
+    },
+    "session": {
+      "label": "Sessão:",
+      "loading": "A carregar...",
+      "select": "Seleccionar Sessão",
+      "empty": "Nenhuma sessão ligada encontrada.",
+      "refresh": "Actualizar Sessões"
+    },
+    "search": {
+      "placeholder": "Pesquisar...",
+      "sortBy": "Ordenar por"
+    }
+  },
   "auth": {
     "login": {
       "welcome": "Bem-vindo de volta",
