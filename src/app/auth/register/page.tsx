@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { Button } from "@/components/ui/button"
 import {
     Form,
@@ -20,24 +21,27 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Bot, ArrowRight, Loader2 } from "lucide-react";
 import Link from 'next/link';
 
-const formSchema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Please enter a valid email address"),
-    password: z.string().min(6, "Password must be at least 6 characters"),
-    confirmPassword: z.string()
-}).refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-});
+const formSchema = (t: (key: string) => string) =>
+    z.object({
+        name: z.string().min(2, t("errors.nameMin")),
+        email: z.string().email(t("errors.email")),
+        password: z.string().min(6, t("errors.passwordMin")),
+        confirmPassword: z.string()
+    }).refine((data) => data.password === data.confirmPassword, {
+        message: t("errors.mismatch"),
+        path: ["confirmPassword"],
+    });
 
 export default function RegisterPage() {
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
     const [loading, setLoading] = useState(false);
+    const t = useTranslations("auth.register");
 
-    const form = useForm<z.infer<typeof formSchema>>({
-        resolver: zodResolver(formSchema),
+    const schema = useMemo(() => formSchema(t), [t]);
+    const form = useForm<z.infer<ReturnType<typeof formSchema>>>({
+        resolver: zodResolver(schema),
         defaultValues: {
             name: "",
             email: "",
@@ -46,7 +50,7 @@ export default function RegisterPage() {
         },
     });
 
-    async function onSubmit(values: z.infer<typeof formSchema>) {
+    async function onSubmit(values: z.infer<ReturnType<typeof formSchema>>) {
         setLoading(true);
         setError(null);
         try {
@@ -64,7 +68,7 @@ export default function RegisterPage() {
 
             if (!response.ok) {
                 const errorData = await response.json();
-                throw new Error(errorData.error || "Failed to register");
+                throw new Error(errorData.error || t("errors.failed"));
             }
 
             setSuccess(true);
@@ -73,7 +77,7 @@ export default function RegisterPage() {
             }, 2000);
 
         } catch (err: any) {
-            setError(err.message || "An unexpected error occurred");
+            setError(err.message || t("errors.unexpected"));
         } finally {
             setLoading(false);
         }
@@ -87,8 +91,8 @@ export default function RegisterPage() {
                     <div className="h-16 w-16 bg-emerald-500 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
                         <Bot className="h-8 w-8 text-white" />
                     </div>
-                    <h2 className="text-2xl font-bold text-foreground mb-2">Registration Successful!</h2>
-                    <p className="text-muted-foreground">Redirecting you to the login page...</p>
+                    <h2 className="text-2xl font-bold text-foreground mb-2">{t("success")}</h2>
+                    <p className="text-muted-foreground">{t("redirecting")}</p>
                 </div>
             </div>
         );
@@ -112,8 +116,8 @@ export default function RegisterPage() {
                     <div className="relative flex h-16 w-16 mb-4 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/30">
                         <Bot className="h-8 w-8" />
                     </div>
-                    <h1 className="text-3xl font-bold tracking-tight text-foreground">Create Account</h1>
-                    <p className="text-muted-foreground mt-2">Join SuperCRM today</p>
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <p className="text-muted-foreground mt-2">{t("subtitle")}</p>
                 </div>
 
                 <div className="glass-panel rounded-3xl p-8 shadow-2xl shadow-black/5 dark:shadow-black/40">
@@ -130,7 +134,7 @@ export default function RegisterPage() {
                                 name="name"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-foreground/80">Full Name</FormLabel>
+                                        <FormLabel className="text-foreground/80">{t("name")}</FormLabel>
                                         <FormControl>
                                             <Input
                                                 placeholder="John Doe"
@@ -147,7 +151,7 @@ export default function RegisterPage() {
                                 name="email"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-foreground/80">Email</FormLabel>
+                                        <FormLabel className="text-foreground/80">{t("email")}</FormLabel>
                                         <FormControl>
                                             <Input
                                                 placeholder="name@example.com"
@@ -164,7 +168,7 @@ export default function RegisterPage() {
                                 name="password"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-foreground/80">Password</FormLabel>
+                                        <FormLabel className="text-foreground/80">{t("password")}</FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="password"
@@ -182,7 +186,7 @@ export default function RegisterPage() {
                                 name="confirmPassword"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-foreground/80">Confirm Password</FormLabel>
+                                        <FormLabel className="text-foreground/80">{t("confirmPassword")}</FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="password"
@@ -203,23 +207,26 @@ export default function RegisterPage() {
                                 disabled={loading}
                             >
                                 {loading ? (
-                                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Creating Account...</>
+                                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> {t("creating")}</>
                                 ) : (
-                                    <>Register <ArrowRight className="ml-2 h-5 w-5" /></>
+                                    <>{t("submit")} <ArrowRight className="ml-2 h-5 w-5" /></>
                                 )}
                             </Button>
                         </form>
                     </Form>
 
                     <div className="mt-6 text-xs text-center text-muted-foreground leading-relaxed">
-                        By registering, you agree to our <Link href="/terms" className="underline hover:text-foreground">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+                        {t.rich("consent", {
+                            terms: (chunks) => <Link href="/terms" className="underline hover:text-foreground">{chunks}</Link>,
+                            privacy: (chunks) => <Link href="/privacy" className="underline hover:text-foreground">{chunks}</Link>,
+                        })}
                     </div>
                 </div>
 
                 <div className="mt-8 text-center text-sm text-muted-foreground">
-                    Already have an account?{" "}
+                    {t("haveAccount")}{" "}
                     <Link href="/auth/login" className="font-semibold text-primary hover:text-primary/80 transition-colors">
-                        Sign in
+                        {t("signIn")}
                     </Link>
                 </div>
             </div>

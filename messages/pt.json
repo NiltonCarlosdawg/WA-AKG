@@ -3,5 +3,91 @@
     "brandName": "SuperCRM",
     "language": "Idioma",
     "theme": "Tema"
+  },
+  "meta": {
+    "title": "Gateway WhatsApp Premium",
+    "description": "Gateway WhatsApp auto-hospedado com suporte multi-dispositivo, auto-respostas, integração API e painel de gestão de sessões.",
+    "ogDescription": "Gateway WhatsApp auto-hospedado com suporte multi-dispositivo, auto-respostas e integração API."
+  },
+  "landing": {
+    "nav": {
+      "features": "Funcionalidades",
+      "docs": "API & Docs",
+      "signIn": "Entrar",
+      "dashboard": "Painel"
+    },
+    "badge": "A versão {version} já está disponível",
+    "hero": {
+      "titleLine1": "WhatsApp de Nova Geração",
+      "titleLine2": "Motor de Gateway.",
+      "subtitle": "A solução completa e de código aberto para gerir sessões de WhatsApp, orquestrar respostas automáticas inteligentes e integrar através de uma robusta API REST."
+    },
+    "cta": {
+      "enter": "Entrar no Painel",
+      "docs": "Ler Documentação"
+    },
+    "features": {
+      "heading": "Concebido para Escalar",
+      "sub": "Funcionalidades cuidadamente criadas embaladas numa interface elegante e de alto desempenho.",
+      "f1Title": "API & Webhooks Instantâneos",
+      "f1Desc": "Envie mensagens, multimédia e trate eventos recebidos instantaneamente através da nossa robusta API REST.",
+      "f2Title": "Respostas Automáticas Inteligentes",
+      "f2Desc": "Configure respostas automáticas inteligentes baseadas em palavras-chave para automatizar interacções com clientes 24/7.",
+      "f3Title": "Agendador de Precisão",
+      "f3Desc": "Agende mensagens direccionadas para envio futuro. Perfeito para campanhas e lembretes.",
+      "f4Title": "Seguro e Privado",
+      "f4Desc": "A arquitectura auto-hospedada garante que os seus dados e sessões ficam inteiramente sob o seu controlo.",
+      "f5Title": "Experiência de Programador",
+      "f5Desc": "Construído em TypeScript com documentação Swagger abrangente e tipagem estrita.",
+      "f6Title": "Domínio Multi-Sessão",
+      "f6Desc": "Ligue, monitorize e controle vários números de WhatsApp distintos a partir de um único painel unificado."
+    },
+    "stack": "Construído com Padrões do Setor",
+    "footer": {
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "copyright": "© {year} SuperCRM. Publicado sob MIT."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcome": "Bem-vindo de volta",
+      "subtitle": "Inicie sessão na sua conta SuperCRM",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "submit": "Entrar",
+      "authenticating": "A autenticar...",
+      "invalid": "Email ou palavra-passe inválidos",
+      "unexpected": "Ocorreu um erro inesperado",
+      "noAccount": "Não tem uma conta?",
+      "createAccount": "Criar uma conta",
+      "errors": {
+        "email": "Introduza um endereço de email válido",
+        "passwordRequired": "A palavra-passe é obrigatória"
+      }
+    },
+    "register": {
+      "title": "Criar conta",
+      "subtitle": "Junte-se ao SuperCRM hoje",
+      "name": "Nome completo",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe",
+      "submit": "Registar",
+      "creating": "A criar conta...",
+      "success": "Registo bem-sucedido!",
+      "redirecting": "A redirecioná-lo para a página de início de sessão...",
+      "consent": "Ao registar-se, concorda com os nossos <terms>Termos de Serviço</terms> e <privacy>Política de Privacidade</privacy>.",
+      "haveAccount": "Já tem uma conta?",
+      "signIn": "Iniciar sessão",
+      "errors": {
+        "nameMin": "O nome deve ter pelo menos 2 caracteres",
+        "email": "Introduza um endereço de email válido",
+        "passwordMin": "A palavra-passe deve ter pelo menos 6 caracteres",
+        "mismatch": "As palavras-passe não coincidem",
+        "failed": "Falha ao registar",
+        "unexpected": "Ocorreu um erro inesperado"
+      }
+    }
   }
 }

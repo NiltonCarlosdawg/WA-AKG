@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, Suspense } from 'react';
+import { useState, Suspense, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -21,10 +22,11 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Bot, ArrowRight, Loader2 } from "lucide-react";
 import Link from 'next/link';
 
-const formSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
-  password: z.string().min(1, "Password is required"),
-});
+const formSchema = (t: (key: string) => string) =>
+  z.object({
+    email: z.string().email(t("errors.email")),
+    password: z.string().min(1, t("errors.passwordRequired")),
+  });
 
 function LoginForm() {
   const router = useRouter();
@@ -32,16 +34,18 @@ function LoginForm() {
   const callbackUrl = searchParams.get('callbackUrl') || '/dashboard';
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const t = useTranslations("auth.login");
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const schema = useMemo(() => formSchema(t), [t]);
+  const form = useForm<z.infer<ReturnType<typeof formSchema>>>({
+    resolver: zodResolver(schema),
     defaultValues: {
       email: "",
       password: "",
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<ReturnType<typeof formSchema>>) {
     setLoading(true);
     setError(null);
     try {
@@ -52,13 +56,13 @@ function LoginForm() {
       });
 
       if (result?.error) {
-        setError("Invalid email or password");
+        setError(t("invalid"));
       } else {
         window.location.href = callbackUrl;
         router.refresh();
       }
     } catch (err) {
-      setError("An unexpected error occurred");
+      setError(t("unexpected"));
     } finally {
       setLoading(false);
     }
@@ -80,8 +84,8 @@ function LoginForm() {
           <div className="relative flex h-16 w-16 mb-4 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/30">
             <Bot className="h-8 w-8" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Welcome Back</h1>
-          <p className="text-muted-foreground mt-2">Sign in to your SuperCRM account</p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("welcome")}</h1>
+          <p className="text-muted-foreground mt-2">{t("subtitle")}</p>
         </div>
 
         <div className="glass-panel rounded-3xl p-8 shadow-2xl shadow-black/5 dark:shadow-black/40">
@@ -98,7 +102,7 @@ function LoginForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-foreground/80">Email</FormLabel>
+                    <FormLabel className="text-foreground/80">{t("email")}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="name@example.com"
@@ -115,7 +119,7 @@ function LoginForm() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-foreground/80">Password</FormLabel>
+                    <FormLabel className="text-foreground/80">{t("password")}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
@@ -136,9 +140,9 @@ function LoginForm() {
                 disabled={loading}
               >
                 {loading ? (
-                  <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Authenticating...</>
+                  <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> {t("authenticating")}</>
                 ) : (
-                  <>Sign In <ArrowRight className="ml-2 h-5 w-5" /></>
+                  <>{t("submit")} <ArrowRight className="ml-2 h-5 w-5" /></>
                 )}
               </Button>
             </form>
@@ -146,9 +150,9 @@ function LoginForm() {
         </div>
 
         <div className="mt-8 text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          {t("noAccount")}{" "}
           <Link href="/auth/register" className="font-semibold text-primary hover:text-primary/80 transition-colors">
-            Create an account
+            {t("createAccount")}
           </Link>
         </div>
       </div>

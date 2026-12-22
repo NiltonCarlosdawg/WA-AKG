@@ -4,7 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { TopLoader } from "@/components/ui/top-loader";
 import { prisma } from "@/lib/prisma";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +16,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const APP_DESCRIPTION = "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, API integration, and session management dashboard.";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://wa-akg.app";
 
 export const viewport: Viewport = {
@@ -38,7 +37,10 @@ export async function generateMetadata(): Promise<Metadata> {
     console.error("Failed to fetch system config for metadata:", e);
   }
 
-  const appDefaultTitle = `${appName} | Premium WhatsApp Gateway`;
+  const t = await getTranslations("meta");
+  const appDefaultTitle = `${appName} | ${t("title")}`;
+  const description = t("description");
+  const ogDescription = t("ogDescription");
 
   return {
     metadataBase: new URL(APP_URL),
@@ -46,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: appDefaultTitle,
       template: `%s | ${appName}`,
     },
-    description: APP_DESCRIPTION,
+    description,
     applicationName: appName,
     generator: "Next.js",
     keywords: [
@@ -75,13 +77,13 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       siteName: appName,
       title: appDefaultTitle,
-      description: APP_DESCRIPTION,
+      description: ogDescription,
       url: APP_URL,
     },
     twitter: {
       card: "summary_large_image",
       title: appDefaultTitle,
-      description: APP_DESCRIPTION,
+      description: ogDescription,
     },
     other: {
       "mobile-web-app-capable": "yes",

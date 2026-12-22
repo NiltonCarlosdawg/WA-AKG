@@ -3,5 +3,91 @@
     "brandName": "SuperCRM",
     "language": "Language",
     "theme": "Theme"
+  },
+  "meta": {
+    "title": "Premium WhatsApp Gateway",
+    "description": "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, API integration, and session management dashboard.",
+    "ogDescription": "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, and API integration."
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "docs": "API & Docs",
+      "signIn": "Sign In",
+      "dashboard": "Dashboard"
+    },
+    "badge": "Release {version} is live",
+    "hero": {
+      "titleLine1": "Next-Gen WhatsApp",
+      "titleLine2": "Gateway Engine.",
+      "subtitle": "The complete open-source solution for managing WhatsApp sessions, orchestrating smart auto-replies, and integrating via a robust REST API."
+    },
+    "cta": {
+      "enter": "Enter Dashboard",
+      "docs": "Read Documentation"
+    },
+    "features": {
+      "heading": "Engineered for Scale",
+      "sub": "Carefully crafted features packaged in a gorgeous, performant interface.",
+      "f1Title": "Instant API & Webhooks",
+      "f1Desc": "Send messages, media, and handle incoming events instantly via our robust REST API.",
+      "f2Title": "Smart Auto Replies",
+      "f2Desc": "Set up intelligent, keyword-based auto-replies to automate customer interactions 24/7.",
+      "f3Title": "Precision Scheduler",
+      "f3Desc": "Schedule targeted messages for future delivery. Perfect for campaigns and reminders.",
+      "f4Title": "Secure & Private",
+      "f4Desc": "Self-hosted architecture guarantees your data and sessions stay entirely under your control.",
+      "f5Title": "Developer Experience",
+      "f5Desc": "Built on TypeScript with comprehensive Swagger documentation and strict typing.",
+      "f6Title": "Multi-Session Mastery",
+      "f6Desc": "Connect, monitor, and control multiple distinct WhatsApp numbers from one unified dashboard."
+    },
+    "stack": "Built with Industry Standards",
+    "footer": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "copyright": "© {year} SuperCRM. Released under MIT."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcome": "Welcome Back",
+      "subtitle": "Sign in to your SuperCRM account",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "authenticating": "Authenticating...",
+      "invalid": "Invalid email or password",
+      "unexpected": "An unexpected error occurred",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create an account",
+      "errors": {
+        "email": "Please enter a valid email address",
+        "passwordRequired": "Password is required"
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join SuperCRM today",
+      "name": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "submit": "Register",
+      "creating": "Creating Account...",
+      "success": "Registration Successful!",
+      "redirecting": "Redirecting you to the login page...",
+      "consent": "By registering, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "errors": {
+        "nameMin": "Name must be at least 2 characters",
+        "email": "Please enter a valid email address",
+        "passwordMin": "Password must be at least 6 characters",
+        "mismatch": "Passwords do not match",
+        "failed": "Failed to register",
+        "unexpected": "An unexpected error occurred"
+      }
+    }
   }
 }
