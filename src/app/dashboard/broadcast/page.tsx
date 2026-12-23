@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -51,6 +52,7 @@ interface BroadcastRecipient {
 }
 
 export default function BroadcastPage() {
+    const t = useTranslations("broadcast");
     const { sessionId } = useSession();
     const [contacts, setContacts] = useState("");
     const [message, setMessage] = useState("");
@@ -228,12 +230,12 @@ export default function BroadcastPage() {
                             {/* Recipients Card */}
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Recipients</CardTitle>
+                                    <CardTitle>{t("recipients")}</CardTitle>
                                     <CardDescription>Enter phone numbers separated by comma or new line.</CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label>Target Numbers (e.g., 628123456789)</Label>
+                                        <Label>{t("targetNumbers")}</Label>
                                         <Textarea
                                             placeholder={"628123456789\n628987654321"}
                                             className="min-h-[200px] font-mono text-sm"
@@ -249,11 +251,11 @@ export default function BroadcastPage() {
                             {/* Message Card */}
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Message Content</CardTitle>
+                                    <CardTitle>{t("messageContent")}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="space-y-2">
-                                        <Label>Message</Label>
+                                        <Label>{t("message")}</Label>
                                         <Textarea
                                             placeholder="Type your message here..."
                                             className="min-h-[150px]"
@@ -265,7 +267,7 @@ export default function BroadcastPage() {
 
                                     <div className="space-y-4 pt-4">
                                         <div className="space-y-2">
-                                            <Label>Delay: {(delay[0] / 1000).toFixed(1)}s</Label>
+                                            <Label>{t("delay")}: {(delay[0] / 1000).toFixed(1)}s</Label>
                                             <Slider
                                                 defaultValue={[2000]}
                                                 min={1000}

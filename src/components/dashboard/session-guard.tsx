@@ -21,14 +21,14 @@ export function SessionGuard({ children }: { children: ReactNode }) {
                 </div>
                 <div className="space-y-2 max-w-md">
                     <h2 className="text-2xl font-bold tracking-tight">No Active Session</h2>
-                    <p className="text-gray-500">
+                    <p className="text-muted-foreground">
                         Please select a WhatsApp session from the top navigation bar to access this feature.
                     </p>
                 </div>
 
                 {sessions.length === 0 && (
                     <div className="flex flex-col gap-2">
-                        <p className="text-sm text-gray-500">You don't have any sessions yet.</p>
+                        <p className="text-sm text-muted-foreground">You don't have any sessions yet.</p>
                         <Link href="/dashboard/sessions">
                             <Button variant="outline">Create a Session</Button>
                         </Link>

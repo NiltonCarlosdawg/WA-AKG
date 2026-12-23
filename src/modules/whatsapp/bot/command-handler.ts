@@ -142,7 +142,7 @@ export async function handleBotCommand(
         switch (cmd) {
             case "ping": {
                 if (!config.enablePing) return;
-                await sock.sendMessage(remoteJid, { text: "Pong! 🏓" }, { quoted: msg });
+                await sock.sendMessage(remoteJid, { text: "Ping! 🏓" }, { quoted: msg });
                 break;
             }
 
@@ -193,19 +193,19 @@ export async function handleBotCommand(
                 const isVideo = !!msgContent?.videoMessage;
 
                 if (!isImage && !isVideo) {
-                    await sock.sendMessage(remoteJid, { text: "❌ Please reply to an image/video or send media with caption #sticker" }, { quoted: msg });
+                    await sock.sendMessage(remoteJid, { text: "❌ Por favor, responda a uma imagem/video ou envie mídia com legenda #sticker" }, { quoted: msg });
                     return;
                 }
 
                 if (msgContent?.extendedTextMessage) {
-                    await sock.sendMessage(remoteJid, { text: "❌ Cannot convert text message to sticker." }, { quoted: msg });
+                    await sock.sendMessage(remoteJid, { text: "❌ Não é possível converter mensagem de texto em adesivo." }, { quoted: msg });
                     return;
                 }
 
                 // Handle Video Limits
                 if (isVideo) {
                     if (!(config as any).enableVideoSticker) {
-                        await sock.sendMessage(remoteJid, { text: "❌ Video stickers are disabled in bot settings." }, { quoted: msg });
+                        await sock.sendMessage(remoteJid, { text: "❌ Adesivos de vídeo estão desativados nas definições do bot." }, { quoted: msg });
                         return;
                     }
 
@@ -332,14 +332,14 @@ export async function handleBotCommand(
 🤖 *${botName} Menu* 🤖
 
 📌 *Commands:*
-• *${prefix}sticker* / *${prefix}s*: Convert Image/Video to Sticker
-  - Supports Images, GIFs, and Videos (max ${(config as any).maxStickerDuration || 10}s)
-  - Use *${prefix}sticker nobg* to remove background (Images only)
-• *${prefix}ping*: Check Bot Status
-• *${prefix}uptime*: Check Session Uptime
-• *${prefix}id*: Get Chat ID
+• *${prefix}sticker* / *${prefix}s*: Converter Imagem/Video em Adesivo
+  - Suporta Imagens, GIFs e Vídeos (máx. ${(config as any).maxStickerDuration || 10}s)
+  - Use *${prefix}sticker nobg* para remover fundo (Apenas Imagens)
+• *${prefix}ping*: Ver Status do Bot
+• *${prefix}uptime*: Ver Uptime da Sessão
+• *${prefix}id*: Obter ID do Chat
 
-_Made with ❤️_
+_Feito com ❤️_
 `;
                 await sock.sendMessage(remoteJid, { text: menu }, { quoted: msg });
                 break;

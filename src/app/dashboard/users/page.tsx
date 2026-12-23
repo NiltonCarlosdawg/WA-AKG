@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +34,7 @@ interface UserProfile {
 }
 
 export default function UsersPage() {
+    const t = useTranslations("users");
     const { data: session } = useSession();
     const [users, setUsers] = useState<UserProfile[]>([]);
     const [loading, setLoading] = useState(true);
@@ -124,7 +126,7 @@ export default function UsersPage() {
         switch (role) {
             case "SUPERADMIN": return <ShieldAlert className="h-4 w-4 text-red-500" />;
             case "OWNER": return <ShieldCheck className="h-4 w-4 text-blue-500" />;
-            default: return <User className="h-4 w-4 text-gray-500" />;
+            default: return <User className="h-4 w-4 text-muted-foreground" />;
         }
     };
 
@@ -222,7 +224,7 @@ export default function UsersPage() {
                             <div className="p-6">
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500">
+                                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center font-bold text-muted-foreground">
                                             {user.name?.charAt(0) || user.email.charAt(0)}
                                         </div>
                                         <div>
@@ -241,7 +243,7 @@ export default function UsersPage() {
                                     <span>Joined {new Date(user.createdAt).toLocaleDateString()}</span>
                                 </div>
                             </div>
-                            <div className="bg-slate-50 p-3 flex justify-end gap-2 border-t">
+                            <div className="bg-muted p-3 flex justify-end gap-2 border-t">
                                 <Button size="sm" variant="ghost" onClick={() => {
                                     setEditingUser(user);
                                     setFormData({

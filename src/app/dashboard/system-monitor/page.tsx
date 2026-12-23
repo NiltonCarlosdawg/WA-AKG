@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,7 @@ import { toast } from "sonner";
 
 export default function SystemMonitorPage() {
     const { data: session } = useSession();
+    const t = useTranslations("systemMonitor");
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 

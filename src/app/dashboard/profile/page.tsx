@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "@/components/dashboard/session-provider";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ interface ProfileData {
 }
 
 export default function ProfilePage() {
+    const t = useTranslations("profile");
     const { sessionId } = useSession();
     const [profile, setProfile] = useState<ProfileData | null>(null);
     const [loading, setLoading] = useState(false);
@@ -251,11 +253,11 @@ export default function ProfilePage() {
                         <Card>
                             <CardHeader>
                                 <CardTitle>Profile Info</CardTitle>
-                                <CardDescription>Update your WhatsApp identity and about section.</CardDescription>
+                                <CardDescription>{t("updateDescription")}</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div className="space-y-3">
-                                    <Label>WhatsApp Name (Pushname)</Label>
+                                    <Label>{t("whatsappName")}</Label>
                                     <div className="flex gap-2">
                                         <Input 
                                             value={nameForm} 
@@ -271,7 +273,7 @@ export default function ProfilePage() {
 
                                 <Card className="border-none shadow-none p-0 mt-4">
                                 <div className="space-y-3 pt-4 border-t border-border">
-                                    <Label>About</Label>
+                                    <Label>{t("about")}</Label>
                                     <div className="space-y-3">
                                         <Textarea 
                                             value={statusForm} 

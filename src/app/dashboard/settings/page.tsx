@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -12,6 +13,7 @@ import { toast } from "sonner";
 export default function SettingsPage() {
     const { data: authSession } = useSession();
     const isSuperAdmin = (authSession?.user as any)?.role === "SUPERADMIN";
+    const t = useTranslations("nav.items.settings");
 
     const [systemConfig, setSystemConfig] = useState({
         appName: "SuperCRM",
@@ -83,8 +85,8 @@ export default function SettingsPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-xl sm:text-3xl font-bold tracking-tight">Settings</h2>
-                <p className="text-muted-foreground text-sm mt-1">Global system configuration. Only SuperAdmins can make changes.</p>
+                <h2 className="text-xl sm:text-3xl font-bold tracking-tight">{t("title")}</h2>
+                <p className="text-muted-foreground text-sm mt-1">{t("description")}</p>
             </div>
 
             {!isSuperAdmin && (
@@ -93,9 +95,9 @@ export default function SettingsPage() {
                         <div className="flex items-start gap-3">
                             <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
                             <div>
-                                <p className="text-sm font-medium text-yellow-900">View Only Mode</p>
+                                <p className="text-sm font-medium text-yellow-900">{t("viewOnlyMode")}</p>
                                 <p className="text-xs text-yellow-700 mt-1">
-                                    Only Superadmins can modify system settings. You can view current settings but cannot make changes.
+                                    {t("superadminOnlyDesc")}
                                 </p>
                             </div>
                         </div>
@@ -124,7 +126,7 @@ export default function SettingsPage() {
                         </div>
 
                         <div className="grid gap-2">
-                            <Label>Timezone</Label>
+                            <Label>{t("timezone")}</Label>
                             <select
                                 className={inputClass}
                                 value={systemConfig.timezone}
@@ -137,13 +139,13 @@ export default function SettingsPage() {
                                     </option>
                                 ))}
                             </select>
-                            <p className="text-xs text-muted-foreground">Scheduler will use this timezone.</p>
+                            <p className="text-xs text-muted-foreground">{t("schedulerTimezone")}</p>
                         </div>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                         <div className="grid gap-2">
-                            <Label>Logo URL</Label>
+                            <Label>{t("logoUrl")}</Label>
                             <input
                                 className={inputClass}
                                 placeholder="https://example.com/logo.png"
@@ -151,10 +153,10 @@ export default function SettingsPage() {
                                 onChange={(e) => setSystemConfig(prev => ({ ...prev, logoUrl: e.target.value }))}
                                 disabled={!isSuperAdmin}
                             />
-                            <p className="text-xs text-muted-foreground">URL for the main dashboard logo.</p>
+                            <p className="text-xs text-muted-foreground">{t("logoUrlDesc")}</p>
                         </div>
                         <div className="grid gap-2">
-                            <Label>Favicon URL</Label>
+                            <Label>{t("faviconUrl")}</Label>
                             <input
                                 className={inputClass}
                                 placeholder="/favicon.ico"
@@ -162,14 +164,14 @@ export default function SettingsPage() {
                                 onChange={(e) => setSystemConfig(prev => ({ ...prev, faviconUrl: e.target.value }))}
                                 disabled={!isSuperAdmin}
                             />
-                            <p className="text-xs text-muted-foreground">URL for the browser tab icon.</p>
+                            <p className="text-xs text-muted-foreground">{t("faviconUrlDesc")}</p>
                         </div>
                     </div>
 
                     <div className="flex items-center justify-between space-x-2 pt-2 border-t border-border/50">
                         <Label htmlFor="enable-registration" className="flex flex-col space-y-1">
-                            <span>Enable User Registration</span>
-                            <span className="font-normal text-xs text-muted-foreground">Allow new users to sign up for accounts. Turn off to keep the platform private.</span>
+                            <span>{t("enableRegistration")}</span>
+                            <span className="font-normal text-xs text-muted-foreground">{t("enableRegistrationDesc")}</span>
                         </Label>
                         <Switch
                             id="enable-registration"
@@ -182,7 +184,7 @@ export default function SettingsPage() {
                     <div className="pt-2">
                         <Button onClick={handleSaveSystem} disabled={systemLoading || !isSuperAdmin}>
                             {systemLoading ? <RefreshCw className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-                            Save Configuration
+                            {t("saveConfiguration")}
                         </Button>
                     </div>
                 </CardContent>
@@ -191,8 +193,8 @@ export default function SettingsPage() {
             {/* System Updates */}
             <Card>
                 <CardHeader>
-                    <CardTitle>System Updates</CardTitle>
-                    <CardDescription>Check for the latest version from GitHub.</CardDescription>
+                    <CardTitle>{t("systemUpdates")}</CardTitle>
+                    <CardDescription>{t("checkForUpdatesDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Button
@@ -204,7 +206,7 @@ export default function SettingsPage() {
                                 const res = await fetch("/api/system/check-updates", { method: "POST" });
                                 const data = await res.json();
                                 if (data.status) {
-                                    toast.success(data.message || "Check complete!");
+                                    toast.success(data.message || t("checkComplete"));
                                 } else {
                                     toast.error(data.message || "Failed to check updates");
                                 }
@@ -217,7 +219,7 @@ export default function SettingsPage() {
                         disabled={systemLoading}
                     >
                         <RefreshCw className={`mr-2 h-4 w-4 ${systemLoading ? 'animate-spin' : ''}`} />
-                        Check for Updates
+                        {t("checkForUpdates")}
                     </Button>
                 </CardContent>
             </Card>

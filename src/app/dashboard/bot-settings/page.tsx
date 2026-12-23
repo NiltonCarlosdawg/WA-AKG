@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession as useSessionProvider } from "@/components/dashboard/session-provider";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -22,6 +23,7 @@ import { SessionGuard } from "@/components/dashboard/session-guard";
 
 export default function BotSettingsPage() {
     const { sessionId } = useSessionProvider();
+    const t = useTranslations("bot");
 
     const [botConfig, setBotConfig] = useState({
         botName: "SuperCRM Bot",
@@ -177,8 +179,8 @@ export default function BotSettingsPage() {
         <SessionGuard>
             <div className="space-y-6">
                 <div>
-                    <h2 className="text-xl sm:text-3xl font-bold tracking-tight">Bot Settings</h2>
-                    <p className="text-muted-foreground text-sm mt-1">Configure bot features and session privacy for the active WhatsApp session.</p>
+                    <h2 className="text-xl sm:text-3xl font-bold tracking-tight">{t("botSettings")}</h2>
+                    <p className="text-muted-foreground text-sm mt-1">{t("botSettingsDesc")}</p>
                 </div>
 
                 {/* Bot Mode & Access Section */}
@@ -186,9 +188,9 @@ export default function BotSettingsPage() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <ShieldCheck className="h-5 w-5 text-primary" />
-                            Bot Mode & Access Control
+                            {t("botModeAccessTitle")}
                         </CardTitle>
-                        <CardDescription>Configure who can interact with the bot and use commands.</CardDescription>
+                        <CardDescription>{t("botModeAccessDesc")}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
                             <div className="grid gap-2">

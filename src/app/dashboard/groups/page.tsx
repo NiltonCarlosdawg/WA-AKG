@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -21,6 +22,7 @@ interface Group {
 }
 
 export default function GroupsPage() {
+    const t = useTranslations("groups");
     const { sessionId } = useSession();
 
     const [groups, setGroups] = useState<Group[]>([]);
@@ -111,16 +113,16 @@ export default function GroupsPage() {
                 {/* Create Dialog */}
                 {isCreateOpen && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-                        <div className="bg-white dark:bg-background p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-sm">
+                        <div className="bg-background dark:bg-background p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-sm">
                             <h2 className="text-lg sm:text-xl font-bold mb-4">Create New Group</h2>
                             <div className="space-y-4">
                                 <div>
-                                    <Label>Group Subject</Label>
+                                    <Label>{t("groupSubject")}</Label>
                                     <Input value={newGroupName} onChange={e => setNewGroupName(e.target.value)} placeholder="My New Group" />
                                 </div>
                                 <div className="flex justify-end gap-2">
                                     <Button variant="ghost" onClick={() => setIsCreateOpen(false)}>Cancel</Button>
-                                    <Button onClick={handleCreateGroup}>Create</Button>
+                                    <Button onClick={handleCreateGroup}>{t("create")}</Button>
                                 </div>
                             </div>
                         </div>
@@ -131,17 +133,17 @@ export default function GroupsPage() {
                 {loading ? (
                     <div className="text-center p-8">Loading groups...</div>
                 ) : filteredGroups.length === 0 ? (
-                    <div className="text-center p-8 text-muted-foreground border rounded-lg bg-slate-50">
+                    <div className="text-center p-8 text-muted-foreground border rounded-lg bg-muted">
                         {sessionId ? "No groups found matching criteria." : "No session selected."}
                     </div>
                 ) : (
                     <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                         {filteredGroups.map(group => (
-                            <div key={group.id} className="bg-white p-4 rounded-lg shadow border flex justify-between items-start">
+                            <div key={group.id} className="bg-background p-4 rounded-lg shadow border flex justify-between items-start">
                                 <div>
                                     <h3 className="font-bold text-lg">{group.subject}</h3>
                                     <div className="text-xs text-muted-foreground mt-1">{group.jid}</div>
-                                    <div className="text-xs text-slate-500 mt-1">Participants: {group.participants?.length || 0}</div>
+                                    <div className="text-xs text-muted-foreground mt-1">Participants: {group.participants?.length || 0}</div>
                                 </div>
                             </div>
                         ))}

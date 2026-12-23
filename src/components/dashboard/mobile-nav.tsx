@@ -115,9 +115,9 @@ export function MobileNav({ appName = "SuperCRM" }: { appName?: string }) {
                 </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[85vw] sm:w-[320px] p-0 flex flex-col">
-                <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
-                    <SheetTitle className="text-xl font-bold text-slate-800">{appName}</SheetTitle>
-                    <SheetDescription className="text-[11px] text-slate-400 -mt-1">{td("tagline")}</SheetDescription>
+                <SheetHeader className="px-5 py-4 text-left border-b border-border">
+                    <SheetTitle className="text-xl font-bold text-foreground">{appName}</SheetTitle>
+                    <SheetDescription className="text-[11px] text-muted-foreground -mt-1">{td("tagline")}</SheetDescription>
                 </SheetHeader>
 
                 <nav className="flex-1 px-3 py-3 overflow-y-auto space-y-1">
@@ -130,7 +130,7 @@ export function MobileNav({ appName = "SuperCRM" }: { appName?: string }) {
                         return (
                             <div key={group.key} className="mb-1">
                                 {group.key !== "main" && (
-                                    <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                    <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                                         {t(`groups.${group.key}`)}
                                     </p>
                                 )}
@@ -167,14 +167,14 @@ export function MobileNav({ appName = "SuperCRM" }: { appName?: string }) {
                     })}
                 </nav>
 
-                <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+                <div className="p-4 border-t border-border bg-muted/50">
                     <div className="flex items-center gap-3 mb-3">
-                        <div className="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-semibold text-slate-600">
+                        <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center text-xs font-semibold text-muted-foreground">
                             {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-slate-700 truncate">{session?.user?.name || td("user")}</p>
-                            <p className="text-[11px] text-slate-400 truncate">{session?.user?.email}</p>
+                            <p className="text-sm font-medium text-foreground truncate">{session?.user?.name || td("user")}</p>
+                            <p className="text-[11px] text-muted-foreground truncate">{session?.user?.email}</p>
                         </div>
                     </div>
                     <Button
@@ -188,7 +188,7 @@ export function MobileNav({ appName = "SuperCRM" }: { appName?: string }) {
                     >
                         <LogOut size={14} /> {td("signOut")}
                     </Button>
-                    <p className="text-[10px] text-slate-300 text-center mt-2 font-mono">v{pkg.version}</p>
+                    <p className="text-[10px] text-muted-foreground text-center mt-2 font-mono">v{pkg.version}</p>
                 </div>
             </SheetContent>
         </Sheet>

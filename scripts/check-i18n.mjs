@@ -13,7 +13,12 @@ function flatten(obj, prefix = "", out = new Map()) {
   for (const [k, v] of Object.entries(obj)) {
     const key = prefix ? `${prefix}.${k}` : k;
     if (v !== null && typeof v === "object" && !Array.isArray(v)) flatten(v, key, out);
-    else out.set(key, v);
+    else if (Array.isArray(v)) {
+      // Arrays are valid (e.g., pricing features, testimonials) - store as-is
+      out.set(key, v);
+    } else {
+      out.set(key, v);
+    }
   }
   return out;
 }
@@ -42,6 +47,25 @@ for (const key of b.keys()) {
 }
 for (const locale of LOCALES) {
   for (const [key, value] of maps[locale]) {
+    if (Array.isArray(value)) {
+      // Arrays: check each item
+      if (value.length === 0) {
+        errors.push(`[${locale}] array vazio: ${key}`);
+      }
+      value.forEach((item, i) => {
+        if (typeof item === "object" && item !== null) {
+          // Object in array (e.g., testimonials with name/role/content)
+          Object.entries(item).forEach(([k2, v2]) => {
+            if (typeof v2 !== "string" || v2.trim() === "") {
+              errors.push(`[${locale}] valor vazio/não-string: ${key}[${i}].${k2}`);
+            }
+          });
+        } else if (typeof item !== "string" || item.trim() === "") {
+          errors.push(`[${locale}] item vazio/não-string em ${key}[${i}]`);
+        }
+      });
+      continue;
+    }
     if (typeof value !== "string" || value.trim() === "") {
       errors.push(`[${locale}] valor vazio/não-string: ${key}`);
     }

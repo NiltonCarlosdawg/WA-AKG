@@ -12,35 +12,113 @@
   "landing": {
     "nav": {
       "features": "Features",
+      "pricing": "Pricing",
+      "testimonials": "Testimonials",
       "docs": "API & Docs",
       "signIn": "Sign In",
       "dashboard": "Dashboard"
     },
-    "badge": "Release {version} is live",
+    "badge": "Version {version} is now available",
     "hero": {
-      "titleLine1": "Next-Gen WhatsApp",
-      "titleLine2": "Gateway Engine.",
-      "subtitle": "The complete open-source solution for managing WhatsApp sessions, orchestrating smart auto-replies, and integrating via a robust REST API."
+      "titleLine1": "Customer Relationship",
+      "titleLine2": "Management Made Easy.",
+      "subtitle": "The ultimate CRM platform to automate sales, manage leads, and build lasting customer relationships through WhatsApp."
     },
     "cta": {
-      "enter": "Enter Dashboard",
-      "docs": "Read Documentation"
+      "enter": "Start Free",
+      "docs": "Watch Demo"
+    },
+    "social": {
+      "heading": "Trusted by growing businesses",
+      "stat1": "Active companies",
+      "stat2": "Messages processed",
+      "stat3": "Satisfaction rate",
+      "stat4": "Time saved"
     },
     "features": {
-      "heading": "Engineered for Scale",
-      "sub": "Carefully crafted features packaged in a gorgeous, performant interface.",
-      "f1Title": "Instant API & Webhooks",
-      "f1Desc": "Send messages, media, and handle incoming events instantly via our robust REST API.",
-      "f2Title": "Smart Auto Replies",
-      "f2Desc": "Set up intelligent, keyword-based auto-replies to automate customer interactions 24/7.",
-      "f3Title": "Precision Scheduler",
-      "f3Desc": "Schedule targeted messages for future delivery. Perfect for campaigns and reminders.",
-      "f4Title": "Secure & Private",
-      "f4Desc": "Self-hosted architecture guarantees your data and sessions stay entirely under your control.",
-      "f5Title": "Developer Experience",
-      "f5Desc": "Built on TypeScript with comprehensive Swagger documentation and strict typing.",
-      "f6Title": "Multi-Session Mastery",
-      "f6Desc": "Connect, monitor, and control multiple distinct WhatsApp numbers from one unified dashboard."
+      "heading": "Everything you need to sell more",
+      "sub": "Powerful tools designed to turn conversations into revenue.",
+      "f1Title": "Sales Pipeline",
+      "f1Desc": "Track leads from first touch to closed deal with our intuitive visual pipeline.",
+      "f2Title": "Smart Automation",
+      "f2Desc": "Automate responses, follow-ups, and lead qualification with AI that learns from your interactions.",
+      "f3Title": "Customer Segmentation",
+      "f3Desc": "Organize your customers into segments for targeted campaigns and personalized communication.",
+      "f4Title": "Performance Analytics",
+      "f4Desc": "Track crucial metrics like conversion rates, average revenue, and response time.",
+      "f5Title": "Multi-Channel Integration",
+      "f5Desc": "Connect WhatsApp, email, social media, and more in a single unified platform.",
+      "f6Title": "Enterprise Security",
+      "f6Desc": "End-to-end encryption, GDPR compliance, and self-hosting to protect your data."
+    },
+    "pricing": {
+      "heading": "Plans for every business size",
+      "sub": "Start free, scale when ready. No hidden fees.",
+      "free": {
+        "name": "Free",
+        "price": "€0",
+        "period": "/month",
+        "description": "For small businesses getting started",
+        "features": [
+          "Up to 100 contacts",
+          "1 WhatsApp number",
+          "Basic auto-replies",
+          "Email support"
+        ],
+        "cta": "Start Free"
+      },
+      "pro": {
+        "name": "Professional",
+        "price": "€49",
+        "period": "/month",
+        "description": "For growing businesses",
+        "features": [
+          "Unlimited contacts",
+          "3 WhatsApp numbers",
+          "AI-powered automation",
+          "Sales pipeline",
+          "Advanced analytics",
+          "Priority support"
+        ],
+        "cta": "Try 14 days free",
+        "popular": "Most Popular"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "€199",
+        "period": "/month",
+        "description": "For large organizations",
+        "features": [
+          "Everything in Professional",
+          "Unlimited numbers",
+          "Dedicated API",
+          "SSO & SAML",
+          "24/7 support",
+          "Dedicated account manager"
+        ],
+        "cta": "Contact Sales"
+      }
+    },
+    "testimonials": {
+      "heading": "What our customers say",
+      "sub": "Real businesses, real results.",
+      "items": [
+        {
+          "name": "Ana Silva",
+          "role": "CEO, TechStart",
+          "content": "We increased our sales by 300% in the first 6 months. SuperCRM completely transformed our operation."
+        },
+        {
+          "name": "Carlos Santos",
+          "role": "Sales Director, RetailCo",
+          "content": "Follow-up automation saves hours every day. Our team now focuses on what matters: closing deals."
+        },
+        {
+          "name": "Maria Oliveira",
+          "role": "Founder, BeautyPlus",
+          "content": "Customer segmentation is incredible. We can customize every campaign and our customers love it."
+        }
+      ]
     },
     "stack": "Built with Industry Standards",
     "footer": {
@@ -217,5 +295,111 @@
         "unexpected": "An unexpected error occurred"
       }
     }
+  },
+  "contacts": {
+    "title": "Contact List",
+    "showAll": "Show All",
+    "namePushname": "Name / Pushname",
+    "phone": "Phone",
+    "actions": "Actions",
+    "noContacts": "No contacts found",
+    "searchPlaceholder": "Search contacts..."
+  },
+  "groups": {
+    "title": "Groups",
+    "createGroup": "Create Group",
+    "groupSubject": "Group Subject",
+    "create": "Create",
+    "noGroups": "No groups found",
+    "members": "members",
+    "admin": "Admin",
+    "subject": "Subject",
+    "participants": "Participants"
+  },
+  "labels": {
+    "title": "Labels",
+    "createLabel": "Create New Label",
+    "editLabel": "Edit Label",
+    "labelName": "Label Name",
+    "color": "Color",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "noLabels": "No labels found",
+    "deleteConfirm": "Are you sure you want to delete this label?"
+  },
+  "media": {
+    "title": "Media Manager",
+    "upload": "Upload Media",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "noMedia": "No media found",
+    "download": "Download",
+    "preview": "Preview"
+  },
+  "broadcast": {
+    "title": "Broadcast",
+    "recipients": "Recipients",
+    "targetNumbers": "Target Numbers (e.g., 628123456789)",
+    "messageContent": "Message Content",
+    "message": "Message",
+    "delay": "Delay",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Message Sent!",
+    "schedule": "Schedule",
+    "uploadMedia": "Upload Media"
+  },
+  "inbox": {
+    "title": "Inbox",
+    "noMessages": "No messages found"
+  },
+  "profile": {
+    "title": "Profile",
+    "updateDescription": "Update your WhatsApp identity and about section.",
+    "whatsappName": "WhatsApp Name (Pushname)",
+    "about": "About",
+    "save": "Save",
+    "saved": "Profile updated successfully!",
+    "error": "Error updating profile"
+  },
+  "sticker": {
+    "title": "Sticker Creator",
+    "createConfig": "Create Configuration",
+    "uploadDescription": "Upload an image and configure sticker meta.",
+    "targetNumber": "Target Number",
+    "imageFile": "Image File",
+    "packName": "Pack Name",
+    "author": "Author",
+    "create": "Create",
+    "creating": "Creating...",
+    "created": "Sticker created successfully!",
+    "noStickers": "No stickers found"
+  },
+  "webhooks": {
+    "title": "Webhooks & API",
+    "regenerateKey": "Regenerate API Key?",
+    "regenerateKeyDesc": "This will invalidate the current key. All webhooks will need to be updated.",
+    "cancel": "Cancel",
+    "regenerate": "Regenerate",
+    "newWebhook": "New Webhook",
+    "name": "Name",
+    "webhookUrl": "Webhook URL",
+    "events": "Events",
+    "active": "Active",
+    "inactive": "Inactive",
+    "test": "Test",
+    "delete": "Delete",
+    "noWebhooks": "No webhooks configured",
+    "apiKey": "API Key",
+    "copyKey": "Copy Key",
+    "keyCopied": "Key copied!"
+  },
+  "apiDocs": {
+    "title": "API Documentation",
+    "description": "SuperCRM REST API documentation",
+    "endpoints": "Endpoints",
+    "authentication": "Authentication",
+    "examples": "Examples"
   }
 }

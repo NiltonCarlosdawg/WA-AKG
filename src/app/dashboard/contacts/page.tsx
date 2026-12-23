@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "@/components/dashboard/session-provider";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,7 @@ interface Contact {
 }
 
 export default function ContactListPage() {
+    const t = useTranslations("contacts");
     const { sessionId } = useSession();
     const [contacts, setContacts] = useState<Contact[]>([]);
     const [loading, setLoading] = useState(false);
@@ -100,9 +102,9 @@ export default function ContactListPage() {
             <div className="space-y-6">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                        <h2 className="text-3xl font-bold tracking-tight">Contacts</h2>
+                        <h2 className="text-3xl font-bold tracking-tight">{t("title")}</h2>
                         <p className="text-muted-foreground">
-                            Manage and view your saved contacts.
+                            {t("showAll")}
                         </p>
                     </div>
                 </div>
@@ -111,9 +113,9 @@ export default function ContactListPage() {
                     <CardHeader>
                         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                             <div className="space-y-1">
-                                <CardTitle>Contact List</CardTitle>
+                                <CardTitle>{t("title")}</CardTitle>
                                 <CardDescription>
-                                    Total: {meta.total} contacts found
+                                    {t("noContacts")}
                                 </CardDescription>
                             </div>
                             <div className="flex items-center gap-2 w-full md:w-auto">
@@ -127,13 +129,13 @@ export default function ContactListPage() {
                                                 {l} / page
                                             </SelectItem>
                                         ))}
-                                        <SelectItem value="all">Show All</SelectItem>
+                                        <SelectItem value="all">{t("showAll")}</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <div className="relative w-full md:w-64">
                                     <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                                     <Input
-                                        placeholder="Search contacts..."
+                                        placeholder={t("searchPlaceholder")}
                                         className="pl-8"
                                         value={search}
                                         onChange={(e) => setSearch(e.target.value)}
@@ -148,9 +150,9 @@ export default function ContactListPage() {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="w-[80px]">Image</TableHead>
-                                        <TableHead>Name / Pushname</TableHead>
+                                        <TableHead>{t("namePushname")}</TableHead>
                                         <TableHead className="hidden md:table-cell">JID (ID)</TableHead>
-                                        <TableHead className="hidden md:table-cell">Phone / Alt</TableHead>
+                                        <TableHead className="hidden md:table-cell">{t("phone")} / Alt</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>

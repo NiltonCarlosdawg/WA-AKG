@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "@/components/dashboard/session-provider";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ interface AutoReply {
 
 export default function AutoReplyPage() {
     const { sessionId } = useSession();
+    const t = useTranslations("autoReply");
     const [rules, setRules] = useState<AutoReply[]>([]);
     const [loading, setLoading] = useState(false);
     
@@ -209,13 +211,13 @@ export default function AutoReplyPage() {
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[500px]">
                         <DialogHeader>
-                            <DialogTitle>Create Auto-Reply Rule</DialogTitle>
-                            <DialogDescription>Add a new keyword-based response.</DialogDescription>
+                            <DialogTitle>{t("createAutoReply")}</DialogTitle>
+                            <DialogDescription>{t("addRule")}</DialogDescription>
                         </DialogHeader>
                         <div className="space-y-4 py-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label>Keyword</Label>
+                                    <Label>{t("keyword")}</Label>
                                     <Input 
                                         value={keyword} 
                                         onChange={(e) => setKeyword(e.target.value)} 
@@ -223,7 +225,7 @@ export default function AutoReplyPage() {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label>Match Type</Label>
+                                    <Label>{t("matchType")}</Label>
                                     <Select value={matchType} onValueChange={setMatchType}>
                                         <SelectTrigger>
                                             <SelectValue />
@@ -288,7 +290,7 @@ export default function AutoReplyPage() {
                             </div>
                         </div>
                         <DialogFooter>
-                            <Button variant="outline" onClick={() => setIsCreateOpen(false)}>Cancel</Button>
+                            <Button variant="outline" onClick={() => setIsCreateOpen(false)}>{t("cancel")}</Button>
                             <Button onClick={handleCreate} disabled={submitting || !keyword.trim() || (!response.trim() && !mediaUrl.trim())}>
                                 {submitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : "Save Rule"}
                             </Button>
@@ -307,7 +309,7 @@ export default function AutoReplyPage() {
                         <BotMessageSquare className="w-12 h-12 text-muted-foreground/50 mb-4" />
                         <h3 className="text-lg font-semibold">No auto-replies configured</h3>
                         <p className="text-muted-foreground mb-4">You haven't set up any automated responses yet.</p>
-                        <Button variant="outline" onClick={() => setIsCreateOpen(true)}>Create your first rule</Button>
+                        <Button variant="outline" onClick={() => setIsCreateOpen(true)}>{t("createRule")}</Button>
                     </CardContent>
                 </Card>
             ) : (
@@ -337,7 +339,7 @@ export default function AutoReplyPage() {
                                             </AlertDialogTrigger>
                                             <AlertDialogContent>
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Delete Rule?</AlertDialogTitle>
+                                                    <AlertDialogTitle>{t("autoReply.deleteRule")}</AlertDialogTitle>
                                                     <AlertDialogDescription>
                                                         Are you sure you want to delete the auto-reply for keyword <strong>{rule.keyword}</strong>? This action cannot be undone.
                                                     </AlertDialogDescription>
@@ -381,7 +383,7 @@ export default function AutoReplyPage() {
                     <div className="space-y-4 py-4">
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label>Keyword</Label>
+                                <Label>{t("keyword")}</Label>
                                 <Input 
                                     value={editKeyword} 
                                     onChange={(e) => setEditKeyword(e.target.value)} 
@@ -389,7 +391,7 @@ export default function AutoReplyPage() {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label>Match Type</Label>
+                                <Label>{t("matchType")}</Label>
                                 <Select value={editMatchType} onValueChange={setEditMatchType}>
                                     <SelectTrigger>
                                         <SelectValue />

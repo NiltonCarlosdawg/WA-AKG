@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Zap, Shield, Globe, MessageSquare, Clock, Code, ChevronRight } from "lucide-react";
+import { ArrowRight, Bot, Zap, Shield, Globe, MessageSquare, Clock, Code, ChevronRight, Check, Star, TrendingUp, Users, BarChart3, Heart, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -33,7 +33,8 @@ export default async function Home() {
 
           <nav className="hidden md:flex items-center gap-8">
             <Link href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t("nav.features")}</Link>
-            <Link href="/docs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t("nav.docs")}</Link>
+            <Link href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t("nav.pricing")}</Link>
+            <Link href="#testimonials" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t("nav.testimonials")}</Link>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -83,19 +84,47 @@ export default async function Home() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-5 pt-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 w-full sm:w-auto px-4">
-                <Link href="/dashboard" className="w-full sm:w-auto">
+                <Link href="/auth/register" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full h-14 px-8 rounded-full text-base sm:text-lg shadow-2xl shadow-primary/30 hover:shadow-primary/40 group">
                     {t("cta.enter")}
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
-                <Link href="/docs" className="w-full sm:w-auto">
+                <Link href="#features" className="w-full sm:w-auto">
                   <Button size="lg" variant="glass" className="w-full h-14 px-8 rounded-full text-base sm:text-lg transition-all hover:bg-white/40 dark:hover:bg-white/10">
                     {t("cta.docs")}
                   </Button>
                 </Link>
               </div>
 
+            </div>
+          </div>
+        </section>
+
+        {/* Social Proof / Stats */}
+        <section className="py-20 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
+          <div className="container px-4 md:px-6 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-2xl font-bold text-foreground mb-2">{t("social.heading")}</h2>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2">2.5K+</div>
+                <div className="text-sm text-muted-foreground">{t("social.stat1")}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2">50M+</div>
+                <div className="text-sm text-muted-foreground">{t("social.stat2")}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2">98%</div>
+                <div className="text-sm text-muted-foreground">{t("social.stat3")}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2">15h</div>
+                <div className="text-sm text-muted-foreground">{t("social.stat4")}</div>
+              </div>
             </div>
           </div>
         </section>
@@ -113,35 +142,148 @@ export default async function Home() {
 
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
               <FeatureCard
-                icon={<Zap className="h-6 w-6 text-amber-500" />}
+                icon={<TrendingUp className="h-6 w-6 text-primary" />}
                 title={t("features.f1Title")}
                 description={t("features.f1Desc")}
               />
               <FeatureCard
-                icon={<MessageSquare className="h-6 w-6 text-blue-500" />}
+                icon={<Zap className="h-6 w-6 text-amber-500" />}
                 title={t("features.f2Title")}
                 description={t("features.f2Desc")}
               />
               <FeatureCard
-                icon={<Clock className="h-6 w-6 text-purple-500" />}
+                icon={<Users className="h-6 w-6 text-blue-500" />}
                 title={t("features.f3Title")}
                 description={t("features.f3Desc")}
               />
               <FeatureCard
-                icon={<Shield className="h-6 w-6 text-emerald-500" />}
+                icon={<BarChart3 className="h-6 w-6 text-emerald-500" />}
                 title={t("features.f4Title")}
                 description={t("features.f4Desc")}
               />
               <FeatureCard
-                icon={<Code className="h-6 w-6 text-rose-500" />}
+                icon={<Globe className="h-6 w-6 text-purple-500" />}
                 title={t("features.f5Title")}
                 description={t("features.f5Desc")}
               />
               <FeatureCard
-                icon={<Globe className="h-6 w-6 text-cyan-500" />}
+                icon={<Shield className="h-6 w-6 text-rose-500" />}
                 title={t("features.f6Title")}
                 description={t("features.f6Desc")}
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section id="pricing" className="py-32 relative">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-5xl mb-6 text-foreground">{t("pricing.heading")}</h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t("pricing.sub")}</p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+              {/* Free Plan */}
+              <div className="relative p-8 glass-panel rounded-[2rem] hover-lift">
+                <div className="text-center mb-8">
+                  <h3 className="text-xl font-bold text-foreground mb-2">{t("pricing.free.name")}</h3>
+                  <div className="text-4xl font-extrabold text-foreground mb-2">{t("pricing.free.price")}</div>
+                  <div className="text-sm text-muted-foreground">{t("pricing.free.period")}</div>
+                  <p className="text-sm text-muted-foreground mt-4">{t("pricing.free.description")}</p>
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {t("pricing.free.features").map((feature: string, i: number) => (
+                    <li key={i} className="flex items-center gap-3 text-sm text-foreground">
+                      <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/auth/register" className="block">
+                  <Button variant="outline" className="w-full rounded-full">
+                    {t("pricing.free.cta")}
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Pro Plan */}
+              <div className="relative p-8 glass-panel rounded-[2rem] hover-lift border-2 border-primary/50 shadow-2xl shadow-primary/10">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">
+                  {t("pricing.pro.popular")}
+                </div>
+                <div className="text-center mb-8">
+                  <h3 className="text-xl font-bold text-foreground mb-2">{t("pricing.pro.name")}</h3>
+                  <div className="text-4xl font-extrabold text-primary mb-2">{t("pricing.pro.price")}</div>
+                  <div className="text-sm text-muted-foreground">{t("pricing.pro.period")}</div>
+                  <p className="text-sm text-muted-foreground mt-4">{t("pricing.pro.description")}</p>
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {t("pricing.pro.features").map((feature: string, i: number) => (
+                    <li key={i} className="flex items-center gap-3 text-sm text-foreground">
+                      <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/auth/register" className="block">
+                  <Button className="w-full rounded-full shadow-lg shadow-primary/25">
+                    {t("pricing.pro.cta")}
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Enterprise Plan */}
+              <div className="relative p-8 glass-panel rounded-[2rem] hover-lift">
+                <div className="text-center mb-8">
+                  <h3 className="text-xl font-bold text-foreground mb-2">{t("pricing.enterprise.name")}</h3>
+                  <div className="text-4xl font-extrabold text-foreground mb-2">{t("pricing.enterprise.price")}</div>
+                  <div className="text-sm text-muted-foreground">{t("pricing.enterprise.period")}</div>
+                  <p className="text-sm text-muted-foreground mt-4">{t("pricing.enterprise.description")}</p>
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {t("pricing.enterprise.features").map((feature: string, i: number) => (
+                    <li key={i} className="flex items-center gap-3 text-sm text-foreground">
+                      <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/auth/register" className="block">
+                  <Button variant="outline" className="w-full rounded-full">
+                    {t("pricing.enterprise.cta")}
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section id="testimonials" className="py-32 relative">
+          <div className="absolute inset-0 bg-slate-50/50 dark:bg-slate-900/30 border-y border-border" />
+          <div className="container px-4 md:px-6 relative z-10">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-5xl mb-6 text-foreground">{t("testimonials.heading")}</h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t("testimonials.sub")}</p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+              {t("testimonials.items").map((item: any, i: number) => (
+                <div key={i} className="p-8 glass-panel rounded-[2rem] hover-lift">
+                  <Quote className="h-8 w-8 text-primary mb-4 opacity-50" />
+                  <p className="text-foreground text-base leading-relaxed mb-6">"{item.content}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <span className="text-primary font-bold">{item.name.charAt(0)}</span>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">{item.name}</div>
+                      <div className="text-xs text-muted-foreground">{item.role}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

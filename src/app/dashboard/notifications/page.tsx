@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react"; // Use client session for Role check UI-side
 
 export default function NotificationAdminPage() {
+    const t = useTranslations("dashboard.notifications");
     // Note: Server-side protection is also needed.
     // For now assuming Layout or Middleware handles role check, or API sends 403.
 
@@ -66,7 +68,7 @@ export default function NotificationAdminPage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-xl sm:text-3xl font-bold flex items-center gap-2">
-                    <Bell className="h-6 w-6 sm:h-8 sm:w-8" /> Notification Manager
+                    <Bell className="h-6 w-6 sm:h-8 sm:w-8" /> {t("title")}
                 </h1>
             </div>
 
@@ -131,19 +133,19 @@ export default function NotificationAdminPage() {
                 </Card>
 
                 <div className="space-y-6">
-                    <Card className="bg-slate-50 border-dashed">
+                    <Card className="bg-muted border-dashed">
                         <CardHeader>
                             <CardTitle className="text-base text-muted-foreground">Preview</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="bg-white p-4 rounded-lg shadow-sm border flex gap-3 items-start">
+                            <div className="bg-background p-4 rounded-lg shadow-sm border flex gap-3 items-start">
                                 <div className={`p-2 rounded-full ${type === 'WARNING' ? 'bg-yellow-100 text-yellow-600' : type === 'SUCCESS' ? 'bg-green-100 text-green-600' : 'bg-blue-100 text-blue-600'}`}>
                                     <Bell className="h-5 w-5" />
                                 </div>
                                 <div>
                                     <h4 className="font-semibold text-sm">{title || "Notification Title"}</h4>
                                     <p className="text-xs text-muted-foreground mt-1">{message || "Notification message content will appear here."}</p>
-                                    <p className="text-[10px] text-slate-400 mt-2">Just now</p>
+                                    <p className="text-[10px] text-muted-foreground mt-2">Just now</p>
                                 </div>
                             </div>
                         </CardContent>

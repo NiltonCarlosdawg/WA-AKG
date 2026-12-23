@@ -12,35 +12,113 @@
   "landing": {
     "nav": {
       "features": "Funcionalidades",
+      "pricing": "Preços",
+      "testimonials": "Depoimentos",
       "docs": "API & Docs",
       "signIn": "Entrar",
       "dashboard": "Painel"
     },
     "badge": "A versão {version} já está disponível",
     "hero": {
-      "titleLine1": "WhatsApp de Nova Geração",
-      "titleLine2": "Motor de Gateway.",
-      "subtitle": "A solução completa e de código aberto para gerir sessões de WhatsApp, orquestrar respostas automáticas inteligentes e integrar através de uma robusta API REST."
+      "titleLine1": "Gestão de Relações com Clientes",
+      "titleLine2": "Sem Esforço.",
+      "subtitle": "A plataforma CRM definitiva para automatizar vendas, gerir leads e construir relacionamentos duradouros com os seus clientes através do WhatsApp."
     },
     "cta": {
-      "enter": "Entrar no Painel",
-      "docs": "Ler Documentação"
+      "enter": "Começar Grátis",
+      "docs": "Ver Demonstração"
+    },
+    "social": {
+      "heading": "Confiado por empresas em crescimento",
+      "stat1": "Empresas ativas",
+      "stat2": "Mensagens processadas",
+      "stat3": "Taxa de satisfação",
+      "stat4": "Tempo poupado"
     },
     "features": {
-      "heading": "Concebido para Escalar",
-      "sub": "Funcionalidades cuidadamente criadas embaladas numa interface elegante e de alto desempenho.",
-      "f1Title": "API & Webhooks Instantâneos",
-      "f1Desc": "Envie mensagens, multimédia e trate eventos recebidos instantaneamente através da nossa robusta API REST.",
-      "f2Title": "Respostas Automáticas Inteligentes",
-      "f2Desc": "Configure respostas automáticas inteligentes baseadas em palavras-chave para automatizar interacções com clientes 24/7.",
-      "f3Title": "Agendador de Precisão",
-      "f3Desc": "Agende mensagens direccionadas para envio futuro. Perfeito para campanhas e lembretes.",
-      "f4Title": "Seguro e Privado",
-      "f4Desc": "A arquitectura auto-hospedada garante que os seus dados e sessões ficam inteiramente sob o seu controlo.",
-      "f5Title": "Experiência de Programador",
-      "f5Desc": "Construído em TypeScript com documentação Swagger abrangente e tipagem estrita.",
-      "f6Title": "Domínio Multi-Sessão",
-      "f6Desc": "Ligue, monitorize e controle vários números de WhatsApp distintos a partir de um único painel unificado."
+      "heading": "Tudo o que precisa para vender mais",
+      "sub": "Ferramentas poderosas projetadas para transformar conversas em receitas.",
+      "f1Title": "Pipeline de Vendas",
+      "f1Desc": "Acompanhe leads desde o primeiro contato até à venda fechada com nosso pipeline visual intuitivo.",
+      "f2Title": "Automação Inteligente",
+      "f2Desc": "Automatize respostas, follow-ups e qualificação de leads com IA que aprende com as suas interações.",
+      "f3Title": "Segmentação de Clientes",
+      "f3Desc": "Organize seus clientes em segmentos para campanhas direcionadas e comunicação personalizada.",
+      "f4Title": "Análise de Desempenho",
+      "f4Desc": "Acompanhe métricas cruciais como taxa de conversão, receita média e tempo de resposta.",
+      "f5Title": "Integração Multicanal",
+      "f5Desc": "Conecte WhatsApp, email, redes sociais e mais em uma única plataforma unificada.",
+      "f6Title": "Segurança Empresarial",
+      "f6Desc": "Criptografia ponta a ponta, conformidade RGPD e hospedagem própria para proteger seus dados."
+    },
+    "pricing": {
+      "heading": "Planos para cada tamanho de negócio",
+      "sub": "Comece grátis, escale quando estiver pronto. Sem taxas ocultas.",
+      "free": {
+        "name": "Grátis",
+        "price": "€0",
+        "period": "/mês",
+        "description": "Para pequenas empresas começando",
+        "features": [
+          "Até 100 contatos",
+          "1 número WhatsApp",
+          "Respostas automáticas básicas",
+          "Suporte por email"
+        ],
+        "cta": "Começar Grátis"
+      },
+      "pro": {
+        "name": "Profissional",
+        "price": "€49",
+        "period": "/mês",
+        "description": "Para empresas em crescimento",
+        "features": [
+          "Contatos ilimitados",
+          "3 números WhatsApp",
+          "Automação com IA",
+          "Pipeline de vendas",
+          "Análises avançadas",
+          "Suporte prioritário"
+        ],
+        "cta": "Experimentar 14 dias grátis",
+        "popular": "Mais Popular"
+      },
+      "enterprise": {
+        "name": "Empresarial",
+        "price": "€199",
+        "period": "/mês",
+        "description": "Para grandes organizações",
+        "features": [
+          "Tudo do Profissional",
+          "Números ilimitados",
+          "API dedicada",
+          "SSO & SAML",
+          "Suporte 24/7",
+          "Gerente de conta dedicado"
+        ],
+        "cta": "Falar com Vendas"
+      }
+    },
+    "testimonials": {
+      "heading": "O que dizem os nossos clientes",
+      "sub": "Empresas reais, resultados reais.",
+      "items": [
+        {
+          "name": "Ana Silva",
+          "role": "CEO, TechStart",
+          "content": "Aumentamos nossas vendas em 300% nos primeiros 6 meses. O SuperCRM transformou completamente nossa operação."
+        },
+        {
+          "name": "Carlos Santos",
+          "role": "Diretor Comercial, RetailCo",
+          "content": "A automação de follow-up economiza horas todos os dias. Nossa equipe agora foca no que importa: fechar negócios."
+        },
+        {
+          "name": "Maria Oliveira",
+          "role": "Fundadora, BeautyPlus",
+          "content": "A segmentação de clientes é incrível. Conseguimos personalizar cada campanha e nossos clientes adoram."
+        }
+      ]
     },
     "stack": "Construído com Padrões do Setor",
     "footer": {
@@ -217,5 +295,111 @@
         "unexpected": "Ocorreu um erro inesperado"
       }
     }
+  },
+  "contacts": {
+    "title": "Lista de Contactos",
+    "showAll": "Mostrar Todos",
+    "namePushname": "Nome / Pushname",
+    "phone": "Telefone",
+    "actions": "Ações",
+    "noContacts": "Nenhum contact encontrado",
+    "searchPlaceholder": "Pesquisar contactos..."
+  },
+  "groups": {
+    "title": "Grupos",
+    "createGroup": "Criar Grupo",
+    "groupSubject": "Assunto do Grupo",
+    "create": "Criar",
+    "noGroups": "Nenhum grupo encontrado",
+    "members": "membros",
+    "admin": "Admin",
+    "subject": "Assunto",
+    "participants": "Participantes"
+  },
+  "labels": {
+    "title": "Etiquetas",
+    "createLabel": "Criar Nova Etiqueta",
+    "editLabel": "Editar Etiqueta",
+    "labelName": "Nome da Etiqueta",
+    "color": "Cor",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "noLabels": "Nenhuma etiqueta encontrada",
+    "deleteConfirm": "Tem certeza que deseja eliminar esta etiqueta?"
+  },
+  "media": {
+    "title": "Gestor de Media",
+    "upload": "Enviar Media",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "noMedia": "Nenhuma media encontrada",
+    "download": "Descarregar",
+    "preview": "Visualizar"
+  },
+  "broadcast": {
+    "title": "Difusão",
+    "recipients": "Destinatários",
+    "targetNumbers": "Números de Destino (ex., 628123456789)",
+    "messageContent": "Conteúdo da Mensagem",
+    "message": "Mensagem",
+    "delay": "Atraso",
+    "send": "Enviar",
+    "sending": "A Enviar...",
+    "sent": "Mensagem Enviada!",
+    "schedule": "Agendar",
+    "uploadMedia": "Enviar Media"
+  },
+  "inbox": {
+    "title": "Caixa de Entrada",
+    "noMessages": "Nenhuma mensagem encontrada"
+  },
+  "profile": {
+    "title": "Perfil",
+    "updateDescription": "Atualize a sua identidade WhatsApp e secção sobre.",
+    "whatsappName": "Nome WhatsApp (Pushname)",
+    "about": "Sobre",
+    "save": "Guardar",
+    "saved": "Perfil atualizado com sucesso!",
+    "error": "Erro ao atualizar perfil"
+  },
+  "sticker": {
+    "title": "Criador de Stickers",
+    "createConfig": "Criar Configuração",
+    "uploadDescription": "Envie uma imagem e configure os metadados do sticker.",
+    "targetNumber": "Número de Destino",
+    "imageFile": "Ficheiro de Imagem",
+    "packName": "Nome do Pacote",
+    "author": "Autor",
+    "create": "Criar",
+    "creating": "A Criar...",
+    "created": "Sticker criado com sucesso!",
+    "noStickers": "Nenhum sticker encontrado"
+  },
+  "webhooks": {
+    "title": "Webhooks & API",
+    "regenerateKey": "Regenerar Chave API?",
+    "regenerateKeyDesc": "Isto irá invalidar a chave atual. Todos os webhooks precisarão ser atualizados.",
+    "cancel": "Cancelar",
+    "regenerate": "Regenerar",
+    "newWebhook": "Novo Webhook",
+    "name": "Nome",
+    "webhookUrl": "URL do Webhook",
+    "events": "Eventos",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "test": "Testar",
+    "delete": "Eliminar",
+    "noWebhooks": "Nenhum webhook configurado",
+    "apiKey": "Chave API",
+    "copyKey": "Copiar Chave",
+    "keyCopied": "Chave copiada!"
+  },
+  "apiDocs": {
+    "title": "Documentação API",
+    "description": "Documentação da API REST do SuperCRM",
+    "endpoints": "Endpoints",
+    "authentication": "Autenticação",
+    "examples": "Exemplos"
   }
 }

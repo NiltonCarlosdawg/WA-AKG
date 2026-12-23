@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useSession } from "@/components/dashboard/session-provider";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -64,6 +65,7 @@ interface Contact {
 }
 
 export default function LabelsPage() {
+    const t = useTranslations("labels");
     const { sessionId } = useSession();
     const [labels, setLabels] = useState<LabelData[]>([]);
     const [loading, setLoading] = useState(false);
@@ -320,7 +322,7 @@ export default function LabelsPage() {
     // --- Color Picker Component ---
     const ColorPicker = () => (
         <div className="space-y-2">
-            <Label>Color</Label>
+            <Label>{t("color")}</Label>
             <div className="grid grid-cols-10 gap-1.5 mt-2">
                 {WAP_COLORS.map((hex, index) => (
                     <div
@@ -355,12 +357,12 @@ export default function LabelsPage() {
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
-                            <DialogTitle>Create New Label</DialogTitle>
+                            <DialogTitle>{t("createLabel")}</DialogTitle>
                             <DialogDescription>Add a new color-coded label for organizing chats.</DialogDescription>
                         </DialogHeader>
                         <div className="space-y-4 py-4">
                             <div className="space-y-2">
-                                <Label>Label Name</Label>
+                                <Label>{t("labelName")}</Label>
                                 <Input
                                     value={currentName}
                                     onChange={(e) => setCurrentName(e.target.value)}
@@ -447,7 +449,7 @@ export default function LabelsPage() {
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
-                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                                                     <AlertDialogAction onClick={() => handleDelete(label.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
                                                         Delete
                                                     </AlertDialogAction>
@@ -526,12 +528,12 @@ export default function LabelsPage() {
             }}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Edit Label</DialogTitle>
-                        <DialogDescription>Update the label name or color.</DialogDescription>
+                        <DialogTitle>{t("editLabel")}</DialogTitle>
+                        <DialogDescription>{t("labelName")} / {t("color")}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 py-4">
                         <div className="space-y-2">
-                            <Label>Label Name</Label>
+                            <Label>{t("labelName")}</Label>
                             <Input
                                 value={currentName}
                                 onChange={(e) => setCurrentName(e.target.value)}

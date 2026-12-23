@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,7 +50,7 @@ interface ScheduledMessage {
 
 export default function SchedulerPage() {
     const { sessionId: selectedSessionId } = useSession();
-
+    const t = useTranslations("scheduler");
     const [messages, setMessages] = useState<ScheduledMessage[]>([]);
     const [loading, setLoading] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
@@ -363,7 +364,7 @@ export default function SchedulerPage() {
         sendAtStr: string, setSendAtStr: any,
         sendTimeStr: string, setSendTimeStr: any
     ) => (
-        <div className="space-y-4 border p-4 rounded-md bg-slate-50 mt-4">
+        <div className="space-y-4 border p-4 rounded-md bg-muted mt-4">
             <Label className="font-semibold text-base">Schedule Type</Label>
             <RadioGroup value={isRec} onValueChange={setRec} className="flex gap-4">
                 <div className="flex items-center space-x-2">
@@ -377,7 +378,7 @@ export default function SchedulerPage() {
             </RadioGroup>
 
             {isRec === "once" && (
-                <div className="space-y-2 mt-4 pt-4 border-t border-slate-200">
+                <div className="space-y-2 mt-4 pt-4 border-t border-border">
                     <Label>Send At (Date & Time)</Label>
                     <Input type="datetime-local" value={sendAtStr} onChange={e => setSendAtStr(e.target.value)} />
                     <p className="text-xs text-muted-foreground">The exact date and time this message will be sent.</p>
@@ -385,7 +386,7 @@ export default function SchedulerPage() {
             )}
 
             {isRec === "recurring" && (
-                <div className="space-y-4 pt-4 mt-2 border-t border-slate-200">
+                <div className="space-y-4 pt-4 mt-2 border-t border-border">
                     <Label className="font-medium">Repeat Interval</Label>
                     <Select value={type} onValueChange={setType}>
                         <SelectTrigger>
@@ -435,7 +436,7 @@ export default function SchedulerPage() {
                                     ))}
                                 </div>
                             </div>
-                            <div className="space-y-2 pt-2 border-t border-slate-200">
+                            <div className="space-y-2 pt-2 border-t border-border">
                                 <Label>Time of Day</Label>
                                 <Input type="time" value={sendTimeStr} onChange={e => setSendTimeStr(e.target.value)} className="w-32" />
                             </div>
@@ -475,10 +476,10 @@ export default function SchedulerPage() {
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                         <Button variant="outline" size="sm" className="flex-1 sm:flex-none" onClick={() => selectedSessionId && fetchMessages(selectedSessionId, activeTab)} disabled={loading || !selectedSessionId}>
                             <RefreshCw className={`h-4 w-4 mr-1 sm:mr-2 ${loading ? 'animate-spin' : ''}`} />
-                            Refresh
+                            {t("refresh")}
                         </Button>
                         <Button size="sm" className="flex-1 sm:flex-none" onClick={() => setShowForm(!showForm)} disabled={!selectedSessionId}>
-                            <Plus className="h-4 w-4 mr-1 sm:mr-2" /> Schedule
+                            <Plus className="h-4 w-4 mr-1 sm:mr-2" /> {t("schedule")}
                         </Button>
                     </div>
                 </div>
@@ -558,11 +559,11 @@ export default function SchedulerPage() {
 
                 <Tabs value={activeTab} onValueChange={setActiveTab}>
                     <TabsList className="mb-4">
-                        <TabsTrigger value="pending">Pending Queue</TabsTrigger>
-                        <TabsTrigger value="history">History Logs</TabsTrigger>
+                        <TabsTrigger value={t("pendingQueue")}>Pending Queue</TabsTrigger>
+                        <TabsTrigger value={t("historyLogs")}>History Logs</TabsTrigger>
                     </TabsList>
                     <TabsContent value="pending" className="mt-0">
-                        {loading ? <div className="text-center p-8">Loading...</div> : filteredMessages.length === 0 ? <div className="text-center p-8 text-muted-foreground border rounded bg-slate-50">No pending messages.</div> : (
+{loading ? <div className="text-center p-8">Loading...</div> : filteredMessages.length === 0 ? <div className="text-center p-8 text-muted-foreground border rounded bg-muted">{t("noPendingMessages")}</div> : (
                             <div className="grid gap-4">
                                 {filteredMessages.map(msg => (
                                     <Card key={msg.id}>
@@ -589,7 +590,7 @@ export default function SchedulerPage() {
                         )}
                     </TabsContent>
                     <TabsContent value="history" className="mt-0">
-                        {loading ? <div className="text-center p-8">Loading...</div> : filteredMessages.length === 0 ? <div className="text-center p-8 text-muted-foreground border rounded bg-slate-50">No history found.</div> : (
+                        {loading ? <div className="text-center p-8">Loading...</div> : filteredMessages.length === 0 ? <div className="text-center p-8 text-muted-foreground border rounded bg-muted">No history found.</div> : (
                             <div className="grid gap-4">
                                 {filteredMessages.map(msg => (
                                     <Card key={msg.id} className="opacity-80">
