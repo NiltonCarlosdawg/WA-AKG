@@ -209,4 +209,19 @@
       transform: scale(1.05);
     }
   }
+
+  @keyframes pulse-sm {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+  }
+
+  .animate-pulse-sm {
+    animation: pulse-sm 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
 }
