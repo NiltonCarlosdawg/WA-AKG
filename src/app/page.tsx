@@ -368,7 +368,7 @@ const FeaturesSection: React.FC = () => (
           <ScrollReveal key={feature.title} variants="fade-up" delay={i * 80} className="group relative p-8 rounded-[2rem] glass-panel border border-border hover-lift cursor-pointer overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             <div className="relative z-10">
-              <div className="mb-5 inline-flex p-3.5 rounded-2xl {feature.color} shadow-sm group-hover:scale-110 transition-transform duration-300">
+              <div className={`mb-5 inline-flex p-3.5 rounded-2xl ${feature.color} shadow-sm group-hover:scale-110 transition-transform duration-300`}>
                 {feature.icon}
               </div>
               <h3 className="text-xl font-bold mb-3 text-foreground tracking-tight">{feature.title}</h3>
@@ -534,6 +534,7 @@ const StatsSection: React.FC = () => {
 const DemoSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<"chat" | "pipeline" | "analytics">("chat");
   const [msg, setMsg] = useState("");
+  const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState<{role:"user"|"bot"; text:string}[]>([
     {role:"bot", text:"Olá! Sou o assistente do SuperCRM. Posso simular um atendimento, mostrar seu pipeline ou exibir análises em tempo real. O que quer ver?"},
   ]);
@@ -549,6 +550,7 @@ const DemoSection: React.FC = () => {
     const userMsg = {role:"user" as const, text: msg};
     setMessages(prev => [...prev, userMsg]);
     setMsg("");
+    setTyping(true);
     setTimeout(() => {
       const replies = [
         "Entendido! Vou configurar isso para você agora mesmo.",
@@ -556,6 +558,7 @@ const DemoSection: React.FC = () => {
         "Ótima escolha. Posso te mostrar mais detalhes se quiser.",
       ];
       setMessages(prev => [...prev, {role:"bot", text: replies[Math.floor(Math.random()*replies.length)]}]);
+      setTyping(false);
     }, 800);
   };
 
@@ -584,7 +587,7 @@ const DemoSection: React.FC = () => {
                 {tabs.map(tab => (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => setActiveTab(tab.id as "chat" | "pipeline" | "analytics")}
                     className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                       activeTab === tab.id
                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
@@ -616,10 +619,12 @@ const DemoSection: React.FC = () => {
                             </div>
                           </div>
                         ))}
-                        <div className="h-8 animate-pulse flex items-center gap-2 pl-11">
-                          <span className="w-24 h-1 bg-border rounded-full" />
-                          <span className="w-12 h-1 bg-border rounded-full" />
-                        </div>
+                        {typing && (
+                          <div className="h-8 animate-pulse flex items-center gap-2 pl-11">
+                            <span className="w-24 h-1 bg-border rounded-full" />
+                            <span className="w-12 h-1 bg-border rounded-full" />
+                          </div>
+                        )}
                       </div>
                       <div className="p-4 border-t border-border/50 bg-secondary/50">
                         <div className="flex items-center gap-2 bg-white dark:bg-card rounded-full px-3 py-2 border border-border/60 shadow-sm">
@@ -785,7 +790,11 @@ const PricingSection: React.FC = () => {
           {plans.map(plan => (
             <div
               key={plan.id}
-              className={`relative p-8 rounded-[2rem] glass-panel border border-border hover-lift transition-all duration-500 ${
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelected(plan.id)}
+              onKeyDown={e => e.key === "Enter" && setSelected(plan.id)}
+              className={`relative p-8 rounded-[2rem] glass-panel border border-border hover-lift transition-all duration-500 cursor-pointer ${
                 plan.id === selected
                   ? "border-2 border-primary shadow-2xl shadow-primary/10 scale-105 z-10"
                   : "border-border/60"
