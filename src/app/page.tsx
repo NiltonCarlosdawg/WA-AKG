@@ -428,7 +428,10 @@ const AccumulatingSection: React.FC = () => {
       setActiveStep(step);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    // Calculate initial state on mount - always ensure at least step 1 is visible
     handleScroll();
+    // Ensure step 1 is visible on initial load even before scroll
+    if (activeStep === 0) setActiveStep(1);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -440,21 +443,19 @@ const AccumulatingSection: React.FC = () => {
   ];
 
   return (
-    <section ref={containerRef} className="relative h-[400vh]">
+    <section ref={containerRef} className="relative h-[400vh] overflow-y-auto">
       <div className="sticky top-0 h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
         <div className="container px-4 md:px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <ScrollReveal variants="fade-up">
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">Informações que se juntam</h2>
-                <p className="text-muted-foreground text-lg mb-8">À medida que rola, cada peça de informação se acumula e forma uma visão completa do seu negócio.</p>
-              </ScrollReveal>
               <div className="space-y-4">
-                {steps.map((s, i) => (
-                  <div key={i} className={`transition-all duration-500 ${i <= activeStep ? "opacity-100 translate-x-0" : "opacity-30 translate-x-4"}`}>
-                    <div className="flex items-start gap-4">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0 transition-colors duration-300 ${i <= activeStep ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25" : "bg-secondary text-muted-foreground"}`}>
+                {steps.map((s, i) => {
+                  // Step is active if we've scrolled past it
+                  const isActive = i < activeStep;
+                  return (
+                    <div key={i} className="flex items-start gap-4 transition-all duration-500">
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0 ${isActive ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25" : "bg-secondary/50 text-secondary/70"}`}>
                         {i + 1}
                       </div>
                       <div>
@@ -462,27 +463,31 @@ const AccumulatingSection: React.FC = () => {
                         <p className="text-sm text-muted-foreground">{s.desc}</p>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
             <div className="relative h-[400px]">
-              {steps.map((s, i) => (
-                <div
-                  key={i}
-                  className={`absolute transition-all duration-700 ${i <= activeStep ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-90 translate-y-8"}`}
-                  style={{
-                    top: `${i * 72}px`,
-                    left: `${i * 16}px`,
-                    zIndex: i + 1,
-                  }}
-                >
-                  <div className="glass-panel border border-border rounded-2xl p-6 shadow-lg w-72 hover-lift">
-                    <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">Métrica acumulada</div>
-                    <div className="text-2xl font-bold text-primary">{s.data}</div>
+              {steps.map((s, i) => {
+                // Step is active if we've scrolled past it
+                const isActive = i < activeStep;
+                return (
+                  <div
+                    key={i}
+                    className={`absolute transition-all duration-700 ${isActive ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-90 translate-y-8"}`}
+                    style={{
+                      top: `${i * 72}px`,
+                      left: `${i * 16}px`,
+                      zIndex: i + 1,
+                    }}
+                  >
+                    <div className="glass-panel border border-border rounded-2xl p-6 shadow-lg w-72 hover-lift">
+                      <div className="text-xs text-muted-foreground mb-1 uppercase tracking-wider">Métrica acumulada</div>
+                      <div className="text-2xl font-bold text-primary">{s.data}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div className="absolute bottom-0 left-0 right-0">
                 <div className="h-2 bg-secondary rounded-full overflow-hidden">
                   <div className="h-full bg-primary transition-all duration-300 ease-out" style={{ width: `${progress * 100}%` }} />
